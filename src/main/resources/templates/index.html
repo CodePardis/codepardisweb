@@ -9,18 +9,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <link rel="stylesheet" href="styles.css">
+    
+    <link rel="stylesheet" href="../../resources/static/css/style.css">
+    
     <link rel="icon" type="image/png" href="header-logo.png">
+
 </head>
 <body>
     <!-- Particle Canvas -->
     <canvas id="particles" aria-hidden="true"></canvas>
-
-    <!-- Navigation -->
+  <!-- <div th:replace="~{fragments/header :: header}"></div> -->
+<!-- Navigation -->
     <nav class="navbar" id="navbar" role="navigation" aria-label="منوی اصلی">
         <div class="container nav-container">
             <a href="#" class="logo" aria-label="خانه کد پردیس">
-                <img src="header-logo.png" alt="لوگوی کد پردیس" class="logo-img logo-img-header">
+                <img src="../static/images/header-logo.png" alt="لوگوی کد پردیس" class="logo-img logo-img-header">
             </a>
             <button class="nav-toggle" id="navToggle" aria-label="باز و بسته کردن منو" aria-expanded="false">
                 <span></span><span></span><span></span>
@@ -36,6 +39,7 @@
             </ul>
         </div>
     </nav>
+     
 
     <!-- Hero Section -->
     <header class="hero" id="hero">
@@ -824,7 +828,7 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <a href="#" class="logo" aria-label="خانه کد پردیس">
-                        <img src="footer-logo.png" alt="لوگوی کد پردیس" class="logo-img logo-img-footer">
+                        <img src="../static/images/footer-logo.png" alt="لوگوی کد پردیس" class="logo-img logo-img-footer">
                     </a>
                     <p>استودیوی حرفه‌ای طراحی وب و توسعه نرم‌افزار که تجربه‌های دیجیتال الهام‌بخش، پرفورمنس و تبدیل‌محور خلق می‌کند.</p>
                     <div class="footer-social">
@@ -874,6 +878,6 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="../static/js/scripts.js"></script>
 </body>
 </html>

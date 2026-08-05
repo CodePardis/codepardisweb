@@ -1,883 +1,1817 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>کد پردیس — طراحی وب و توسعه نرم‌افزار</title>
-    <meta name="description" content="کد پردیس، استودیوی حرفه‌ای طراحی وب و توسعه نرم‌افزار. تجربه‌های دیجیتال استثنایی برای برندهای جاه‌طلب.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    
-    <link rel="stylesheet" href="../../resources/static/css/style.css">
-    
-    <link rel="icon" type="image/png" href="header-logo.png">
+    <meta
+      name="description"
+      content="کد پردیس، استودیوی حرفه‌ای طراحی وب و توسعه نرم‌افزار. تجربه‌های دیجیتال استثنایی برای برندهای جاه‌طلب."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+      rel="stylesheet"
+      type="text/css"
+    />
 
-</head>
-<body>
+    <link rel="stylesheet" href="../../resources/static/css/style.css" />
+
+    <link rel="icon" type="image/png" href="header-logo.png" />
+  </head>
+  <body>
     <!-- Particle Canvas -->
     <canvas id="particles" aria-hidden="true"></canvas>
-  <!-- <div th:replace="~{fragments/header :: header}"></div> -->
-<!-- Navigation -->
+    <!-- <div th:replace="~{fragments/header :: header}"></div> -->
+    <!-- Navigation -->
     <nav class="navbar" id="navbar" role="navigation" aria-label="منوی اصلی">
-        <div class="container nav-container">
-            <a href="#" class="logo" aria-label="خانه کد پردیس">
-                <img src="../static/images/header-logo.png" alt="لوگوی کد پردیس" class="logo-img logo-img-header">
-            </a>
-            <button class="nav-toggle" id="navToggle" aria-label="باز و بسته کردن منو" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links" id="navLinks" role="menubar">
-                <li role="none"><a href="#services" role="menuitem">خدمات</a></li>
-                <li role="none"><a href="#portfolio" role="menuitem">نمونه‌کار</a></li>
-                <li role="none"><a href="#process" role="menuitem">فرآیند</a></li>
-                <li role="none"><a href="#pricing" role="menuitem">تعرفه‌ها</a></li>
-                <li role="none"><a href="#testimonials" role="menuitem">نظرات</a></li>
-                <li role="none"><a href="#faq" role="menuitem">سوالات</a></li>
-                <li role="none"><a href="#contact" class="btn btn-nav" role="menuitem">تماس با ما</a></li>
-            </ul>
-        </div>
+      <div class="container nav-container">
+        <a href="#" class="logo" aria-label="خانه کد پردیس">
+          <img
+            src="../static/images/header-logo.png"
+            alt="لوگوی کد پردیس"
+            class="logo-img logo-img-header"
+          />
+        </a>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="باز و بسته کردن منو"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks" role="menubar">
+          <li role="none"><a href="#services" role="menuitem">خدمات</a></li>
+          <li role="none">
+            <a href="#portfolio" role="menuitem">نمونه‌کار</a>
+          </li>
+          <li role="none"><a href="#process" role="menuitem">فرآیند</a></li>
+          <li role="none"><a href="#pricing" role="menuitem">تعرفه‌ها</a></li>
+          <li role="none"><a href="#testimonials" role="menuitem">نظرات</a></li>
+          <li role="none"><a href="#faq" role="menuitem">سوالات</a></li>
+          <li role="none">
+            <a href="#contact" class="btn btn-nav" role="menuitem"
+              >تماس با ما</a
+            >
+          </li>
+        </ul>
+      </div>
     </nav>
-     
 
     <!-- Hero Section -->
     <header class="hero" id="hero">
-        <div class="hero-bg">
-            <div class="hero-orb hero-orb-1"></div>
-            <div class="hero-orb hero-orb-2"></div>
-            <div class="hero-orb hero-orb-3"></div>
-            <div class="hero-grid"></div>
-        </div>
-        <div class="container hero-container">
-            <div class="hero-content">
-                <div class="hero-badge reveal">
-                    <span class="badge-dot"></span>
-                    آماده همکاری در پروژه‌های جدید — ۱۴۰۵
-                </div>
-                <h1 class="hero-title reveal">
-                    ما تجربه‌های دیجیتال<br>
-                    <span class="gradient-text">استثنایی</span> می‌سازیم<br>
-                    که الهام‌بخش‌اند
-                </h1>
-                <p class="hero-desc reveal">
-                    کد پردیس یک استودیوی حرفه‌ای طراحی و توسعه است که وب‌سایت‌ها، 
-                    اپلیکیشن‌ها و محصولات دیجیتال با عملکرد بالا برای برندهای جاه‌طلب 
-                    در سراسر جهان طراحی و پیاده‌سازی می‌کند.
-                </p>
-                <div class="hero-actions reveal">
-                    <a href="#contact" class="btn btn-primary btn-lg">
-                        <span>پروژه‌تان را شروع کنید</span>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                    </a>
-                    <a href="#portfolio" class="btn btn-ghost btn-lg">
-                        <span>مشاهده نمونه‌کار</span>
-                    </a>
-                </div>
-                <div class="hero-stats reveal">
-                    <div class="stat">
-                        <span class="stat-number" data-target="150">۰</span><span class="stat-suffix">+</span>
-                        <span class="stat-label">پروژه تحویل‌شده</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat">
-                        <span class="stat-number" data-target="98">۰</span><span class="stat-suffix">٪</span>
-                        <span class="stat-label">رضایت مشتریان</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat">
-                        <span class="stat-number" data-target="12">۰</span><span class="stat-suffix">+</span>
-                        <span class="stat-label">سال تجربه</span>
-                    </div>
-                </div>
+      <div class="hero-bg">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-badge reveal">
+            <span class="badge-dot"></span>
+            آماده همکاری در پروژه‌های جدید — ۱۴۰۵
+          </div>
+          <h1 class="hero-title reveal">
+            ما تجربه‌های دیجیتال<br />
+            <span class="gradient-text">استثنایی</span> می‌سازیم<br />
+            که الهام‌بخش‌اند
+          </h1>
+          <p class="hero-desc reveal">
+            کد پردیس یک استودیوی حرفه‌ای طراحی و توسعه است که وب‌سایت‌ها،
+            اپلیکیشن‌ها و محصولات دیجیتال با عملکرد بالا برای برندهای جاه‌طلب در
+            سراسر جهان طراحی و پیاده‌سازی می‌کند.
+          </p>
+          <div class="hero-actions reveal">
+            <a href="#contact" class="btn btn-primary btn-lg">
+              <span>پروژه‌تان را شروع کنید</span>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+            </a>
+            <a href="#portfolio" class="btn btn-ghost btn-lg">
+              <span>مشاهده نمونه‌کار</span>
+            </a>
+          </div>
+          <div class="hero-stats reveal">
+            <div class="stat">
+              <span class="stat-number" data-target="150">۰</span
+              ><span class="stat-suffix">+</span>
+              <span class="stat-label">پروژه تحویل‌شده</span>
             </div>
-            <div class="hero-visual reveal">
-                <div class="hero-illustration">
-                    <div class="float-shape shape-1"></div>
-                    <div class="float-shape shape-2"></div>
-                    <div class="float-shape shape-3"></div>
-                    <div class="float-shape shape-4"></div>
-                    <div class="float-shape shape-5"></div>
-                    <div class="code-window">
-                        <div class="code-bar">
-                            <span class="code-dot red"></span>
-                            <span class="code-dot yellow"></span>
-                            <span class="code-dot green"></span>
-                        </div>
-                        <div class="code-body">
-                            <span class="code-line"><span class="kw">const</span> <span class="fn">project</span> = {</span>
-                            <span class="code-line">&nbsp;&nbsp;name: <span class="str">"چشم‌انداز شما"</span>,</span>
-                            <span class="code-line">&nbsp;&nbsp;design: <span class="str">"پریمیوم"</span>,</span>
-                            <span class="code-line">&nbsp;&nbsp;perf: <span class="str">"عالی"</span>,</span>
-                            <span class="code-line">&nbsp;&nbsp;status: <span class="str">"🚀 آنلاین"</span></span>
-                            <span class="code-line">};</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-number" data-target="98">۰</span
+              ><span class="stat-suffix">٪</span>
+              <span class="stat-label">رضایت مشتریان</span>
             </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-number" data-target="12">۰</span
+              ><span class="stat-suffix">+</span>
+              <span class="stat-label">سال تجربه</span>
+            </div>
+          </div>
         </div>
-        <div class="hero-scroll" aria-hidden="true">
-            <div class="scroll-line"></div>
+        <div class="hero-visual reveal">
+          <div class="hero-illustration">
+            <div class="float-shape shape-1"></div>
+            <div class="float-shape shape-2"></div>
+            <div class="float-shape shape-3"></div>
+            <div class="float-shape shape-4"></div>
+            <div class="float-shape shape-5"></div>
+            <div class="code-window">
+              <div class="code-bar">
+                <span class="code-dot red"></span>
+                <span class="code-dot yellow"></span>
+                <span class="code-dot green"></span>
+              </div>
+              <div class="code-body">
+                <span class="code-line"
+                  ><span class="kw">const</span>
+                  <span class="fn">project</span> = {</span
+                >
+                <span class="code-line"
+                  >&nbsp;&nbsp;name:
+                  <span class="str">"چشم‌انداز شما"</span>,</span
+                >
+                <span class="code-line"
+                  >&nbsp;&nbsp;design: <span class="str">"پریمیوم"</span>,</span
+                >
+                <span class="code-line"
+                  >&nbsp;&nbsp;perf: <span class="str">"عالی"</span>,</span
+                >
+                <span class="code-line"
+                  >&nbsp;&nbsp;status:
+                  <span class="str">"🚀 آنلاین"</span></span
+                >
+                <span class="code-line">};</span>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">
+        <div class="scroll-line"></div>
+      </div>
     </header>
 
     <!-- Introduction -->
     <section class="section intro-section" id="intro">
-        <div class="container">
-            <div class="intro-grid">
-                <div class="intro-text reveal-right">
-                    <span class="section-tag">ما کیستیم</span>
-                    <h2 class="section-title">استودیویی که در آن <span class="gradient-text">کد با هنر</span> تلاقی می‌کند</h2>
-                    <p class="intro-desc">
-                        ما فقط توسعه‌دهنده نیستیم — ما معماران دیجیتالیم. در کد پردیس باور داریم 
-                        که هر پیکسل اهمیت دارد، هر تعامل داستانی تعریف می‌کند و هر خط کد باید 
-                        هدفمند باشد. ما با استارتاپ‌ها، شرکت‌ها و رویاپردازان همکاری می‌کنیم تا 
-                        محصولات دیجیتالی بسازیم که هم زیبا و هم کاربردی باشند.
-                    </p>
-                    <div class="intro-features">
-                        <div class="intro-feature">
-                            <div class="intro-feature-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                            </div>
-                            <div>
-                                <strong>تخصص فول‌استک</strong>
-                                <p>توانایی‌های کامل از ایده تا استقرار</p>
-                            </div>
-                        </div>
-                        <div class="intro-feature">
-                            <div class="intro-feature-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                            </div>
-                            <div>
-                                <strong>تحویل به‌موقع</strong>
-                                <p>ددلاین‌ها به اندازه طراحی برایمان مهم‌اند</p>
-                            </div>
-                        </div>
-                    </div>
+      <div class="container">
+        <div class="intro-grid">
+          <div class="intro-text reveal-right">
+            <span class="section-tag">ما کیستیم</span>
+            <h2 class="section-title">
+              استودیویی که در آن
+              <span class="gradient-text">کد با هنر</span> تلاقی می‌کند
+            </h2>
+            <p class="intro-desc">
+              ما فقط توسعه‌دهنده نیستیم — ما معماران دیجیتالیم. در کد پردیس باور
+              داریم که هر پیکسل اهمیت دارد، هر تعامل داستانی تعریف می‌کند و هر
+              خط کد باید هدفمند باشد. ما با استارتاپ‌ها، شرکت‌ها و رویاپردازان
+              همکاری می‌کنیم تا محصولات دیجیتالی بسازیم که هم زیبا و هم کاربردی
+              باشند.
+            </p>
+            <div class="intro-features">
+              <div class="intro-feature">
+                <div class="intro-feature-icon">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  >
+                    <path
+                      d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                    />
+                  </svg>
                 </div>
-                <div class="intro-visual reveal-left">
-                    <div class="intro-card-stack">
-                        <div class="intro-card intro-card-1">
-                            <div class="intro-card-icon">🎨</div>
-                            <span>سیستم‌های طراحی</span>
-                        </div>
-                        <div class="intro-card intro-card-2">
-                            <div class="intro-card-icon">⚡</div>
-                            <span>عملکرد بالا</span>
-                        </div>
-                        <div class="intro-card intro-card-3">
-                            <div class="intro-card-icon">🛡️</div>
-                            <span>امنیت اول</span>
-                        </div>
-                    </div>
+                <div>
+                  <strong>تخصص فول‌استک</strong>
+                  <p>توانایی‌های کامل از ایده تا استقرار</p>
                 </div>
+              </div>
+              <div class="intro-feature">
+                <div class="intro-feature-icon">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 6v6l4 2" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>تحویل به‌موقع</strong>
+                  <p>ددلاین‌ها به اندازه طراحی برایمان مهم‌اند</p>
+                </div>
+              </div>
             </div>
+          </div>
+          <div class="intro-visual reveal-left">
+            <div class="intro-card-stack">
+              <div class="intro-card intro-card-1">
+                <div class="intro-card-icon">🎨</div>
+                <span>سیستم‌های طراحی</span>
+              </div>
+              <div class="intro-card intro-card-2">
+                <div class="intro-card-icon">⚡</div>
+                <span>عملکرد بالا</span>
+              </div>
+              <div class="intro-card intro-card-3">
+                <div class="intro-card-icon">🛡️</div>
+                <span>امنیت اول</span>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Services -->
     <section class="section services-section" id="services">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">خدمات ما</span>
-                <h2 class="section-title">خدماتی که <span class="gradient-text">رشوه‌آفرین‌اند</span></h2>
-                <p class="section-subtitle">از طراحی پیکسل‌-perfect تا معماری قوی، ما راهکارهای دیجیتال جامع متناسب با اهداف شما ارائه می‌دهیم.</p>
-            </div>
-            <div class="services-grid">
-                <article class="service-card reveal" style="--delay: 0">
-                    <div class="service-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-                    </div>
-                    <h3>طراحی وب‌سایت</h3>
-                    <p>وب‌سایت‌های خیره‌کننده و واکنش‌گرا که جوهره برند شما را منتقل و بازدیدکنندگان را به مشتری تبدیل می‌کنند.</p>
-                    <a href="#contact" class="service-link">بیشتر بدانید ←</a>
-                </article>
-                <article class="service-card reveal" style="--delay: 1">
-                    <div class="service-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
-                    </div>
-                    <h3>توسعه وب‌اپلیکیشن</h3>
-                    <p>اپلیکیشن‌های وب مقیاس‌پذیر و با عملکرد بالا با فریمورک‌های مدرن. از پلتفرم‌های SaaS تا داشبوردهای پیچیده.</p>
-                    <a href="#contact" class="service-link">بیشتر بدانید ←</a>
-                </article>
-                <article class="service-card reveal" style="--delay: 2">
-                    <div class="service-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-                    </div>
-                    <h3>طراحی UI/UX</h3>
-                    <p>طراحی کاربرمحور که لذت‌بخش است. از طریق تحقیق، وایرفریم، نمونه‌سازی و تست، رابط‌های کاربری شهودی خلق می‌کنیم.</p>
-                    <a href="#contact" class="service-link">بیشتر بدانید ←</a>
-                </article>
-                <article class="service-card reveal" style="--delay: 3">
-                    <div class="service-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
-                    </div>
-                    <h3>راهکارهای فروشگاهی</h3>
-                    <p>فروشگاه‌های آنلاین بهینه‌شده برای تبدیل با تجربه پرداخت بی‌نقص. ساخت اختصاصی یا تخصص در شاپیفای و ووکامرس.</p>
-                    <a href="#contact" class="service-link">بیشتر بدانید ←</a>
-                </article>
-                <article class="service-card reveal" style="--delay: 4">
-                    <div class="service-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
-                    </div>
-                    <h3>بهینه‌سازی SEO</h3>
-                    <p>استراتژی‌های SEO مبتنی بر داده که رتبه‌بندی و ترافیک ارگانیک را افزایش می‌دهند. سئوی فنی، بهینه‌سازی محتوا و عملکرد.</p>
-                    <a href="#contact" class="service-link">بیشتر بدانید ←</a>
-                </article>
-                <article class="service-card reveal" style="--delay: 5">
-                    <div class="service-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
-                    </div>
-                    <h3>نگهداری وب‌سایت</h3>
-                    <p>حضور دیجیتال خود را بی‌نقص نگه دارید. به‌روزرسانی‌های منظم، وصله‌های امنیتی، پایش عملکرد و مدیریت محتوا.</p>
-                    <a href="#contact" class="service-link">بیشتر بدانید ←</a>
-                </article>
-                <article class="service-card service-card-wide reveal" style="--delay: 6">
-                    <div class="service-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-                    </div>
-                    <h3>پشتیبانی فنی</h3>
-                    <p>پشتیبانی فنی تخصصی هر وقت نیاز داشته باشید. از عیب‌یابی تا مشاوره معماری، تیم ما تیم شماست. ۲۴/۷ برای مسائل بحرانی.</p>
-                    <a href="#contact" class="service-link">بیشتر بدانید ←</a>
-                </article>
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">خدمات ما</span>
+          <h2 class="section-title">
+            خدماتی که <span class="gradient-text">رشد آفرین‌اند</span>
+          </h2>
+          <p class="section-subtitle">
+            از طراحی پیکسل‌-perfect تا معماری قوی، ما راهکارهای دیجیتال جامع
+            متناسب با اهداف شما ارائه می‌دهیم.
+          </p>
         </div>
+        <div class="services-grid">
+          <article class="service-card reveal" style="--delay: 0">
+            <div class="service-icon">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 17v4" />
+              </svg>
+            </div>
+            <h3>طراحی وب‌سایت</h3>
+            <p>
+              وب‌سایت‌های خیره‌کننده و واکنش‌گرا که جوهره برند شما را منتقل و
+              بازدیدکنندگان را به مشتری تبدیل می‌کنند.
+            </p>
+            <a href="#contact" class="service-link">بیشتر بدانید ←</a>
+          </article>
+          <article class="service-card reveal" style="--delay: 1">
+            <div class="service-icon">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+              </svg>
+            </div>
+            <h3>توسعه وب‌اپلیکیشن</h3>
+            <p>
+              اپلیکیشن‌های وب مقیاس‌پذیر و با عملکرد بالا با فریمورک‌های مدرن.
+              از پلتفرم‌های SaaS تا داشبوردهای پیچیده.
+            </p>
+            <a href="#contact" class="service-link">بیشتر بدانید ←</a>
+          </article>
+          <article class="service-card reveal" style="--delay: 2">
+            <div class="service-icon">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"
+                />
+                <path
+                  d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"
+                />
+              </svg>
+            </div>
+            <h3>طراحی UI/UX</h3>
+            <p>
+              طراحی کاربرمحور که لذت‌بخش است. از طریق تحقیق، وایرفریم،
+              نمونه‌سازی و تست، رابط‌های کاربری شهودی خلق می‌کنیم.
+            </p>
+            <a href="#contact" class="service-link">بیشتر بدانید ←</a>
+          </article>
+          <article class="service-card reveal" style="--delay: 3">
+            <div class="service-icon">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"
+                />
+              </svg>
+            </div>
+            <h3>راهکارهای فروشگاهی</h3>
+            <p>
+              فروشگاه‌های آنلاین بهینه‌شده برای تبدیل با تجربه پرداخت بی‌نقص.
+              ساخت اختصاصی یا تخصص در شاپیفای و ووکامرس.
+            </p>
+            <a href="#contact" class="service-link">بیشتر بدانید ←</a>
+          </article>
+          <article class="service-card reveal" style="--delay: 4">
+            <div class="service-icon">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"
+                />
+              </svg>
+            </div>
+            <h3>بهینه‌سازی SEO</h3>
+            <p>
+              استراتژی‌های SEO مبتنی بر داده که رتبه‌بندی و ترافیک ارگانیک را
+              افزایش می‌دهند. سئوی فنی، بهینه‌سازی محتوا و عملکرد.
+            </p>
+            <a href="#contact" class="service-link">بیشتر بدانید ←</a>
+          </article>
+          <article class="service-card reveal" style="--delay: 5">
+            <div class="service-icon">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"
+                />
+              </svg>
+            </div>
+            <h3>نگهداری وب‌سایت</h3>
+            <p>
+              حضور دیجیتال خود را بی‌نقص نگه دارید. به‌روزرسانی‌های منظم،
+              وصله‌های امنیتی، پایش عملکرد و مدیریت محتوا.
+            </p>
+            <a href="#contact" class="service-link">بیشتر بدانید ←</a>
+          </article>
+          <article
+            class="service-card service-card-wide reveal"
+            style="--delay: 6"
+          >
+            <div class="service-icon">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path d="M18 20V10M12 20V4M6 20v-6" />
+              </svg>
+            </div>
+            <h3>پشتیبانی فنی</h3>
+            <p>
+              پشتیبانی فنی تخصصی هر وقت نیاز داشته باشید. از عیب‌یابی تا مشاوره
+              معماری، تیم ما تیم شماست. ۲۴/۷ برای مسائل بحرانی.
+            </p>
+            <a href="#contact" class="service-link">بیشتر بدانید ←</a>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- Why Choose Us -->
     <section class="section why-section" id="why">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">چرا کد پردیس</span>
-                <h2 class="section-title">متفاوت ساخته شده، <span class="gradient-text">عمداً</span></h2>
-                <p class="section-subtitle">ما فقط وب‌سایت نمی‌سازیم. ما تجربه‌های دیجیتالی مهندسی می‌کنیم که عملکرد بالا، مقیاس‌پذیر و الهام‌بخش‌اند.</p>
-            </div>
-            <div class="why-grid">
-                <div class="why-card reveal" style="--delay: 0">
-                    <div class="why-number">۰۱</div>
-                    <h3>دقت پیکسلی</h3>
-                    <p>هر المانی هدفمند است. ما روی جزئیات وسواس داریم — از ریزتعاملات تا نقاط شکست واکنش‌گرا — تا محصولتان بی‌زحمت به نظر برسد.</p>
-                </div>
-                <div class="why-card reveal" style="--delay: 1">
-                    <div class="why-number">۰۲</div>
-                    <h3>عملکرد اول</h3>
-                    <p>سرعت یک ویژگی نیست — یک الزام است. ما برای Core Web Vitals می‌سازیم و زمان بارگذاری زیر یک ثانیه تحویل می‌دهیم.</p>
-                </div>
-                <div class="why-card reveal" style="--delay: 2">
-                    <div class="why-number">۰۳</div>
-                    <h3>معماری مقیاس‌پذیر</h3>
-                    <p>کدی که با شما رشد کند. راهکارهای ما بر پایه‌های محکم با معماری تمیز ساخته شده‌اند و از MVP تا میلیون‌ها کاربر مقیاس می‌شوند.</p>
-                </div>
-                <div class="why-card reveal" style="--delay: 3">
-                    <div class="why-number">۰۴</div>
-                    <h3>فرآیند شفاف</h3>
-                    <p>هیچ جعبه سیاهی وجود ندارد. شما در هر مرحله پیشرفت را می‌بینید با دموهای منظم، ارتباط واضح و دسترسی کامل به کدبیس.</p>
-                </div>
-                <div class="why-card reveal" style="--delay: 4">
-                    <div class="why-number">۰۵</div>
-                    <h3>تکنولوژی مدرن</h3>
-                    <p>ما از ابزارهای آزموده و مدرن استفاده می‌کنیم — نه آزمایش‌های ترندی. استک فناوری شما به‌روز، قابل نگهداری و توسعه‌دهنده‌پسند خواهد بود.</p>
-                </div>
-                <div class="why-card reveal" style="--delay: 5">
-                    <div class="why-number">۰۶</div>
-                    <h3>مشارکت بلندمدت</h3>
-                    <p>ما تأمین‌کننده نیستیم — شریک فنی شماییم. از راه‌اندازی تا مقیاس، ما در موفقیت شما سهیمیم.</p>
-                </div>
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">چرا کد پردیس</span>
+          <h2 class="section-title">
+            متفاوت ساخته شده، <span class="gradient-text">عمداً</span>
+          </h2>
+          <p class="section-subtitle">
+            ما فقط وب‌سایت نمی‌سازیم. ما تجربه‌های دیجیتالی مهندسی می‌کنیم که
+            عملکرد بالا، مقیاس‌پذیر و الهام‌بخش‌اند.
+          </p>
         </div>
+        <div class="why-grid">
+          <div class="why-card reveal" style="--delay: 0">
+            <div class="why-number">۰۱</div>
+            <h3>دقت پیکسلی</h3>
+            <p>
+              هر المانی هدفمند است. ما روی جزئیات وسواس داریم — از ریزتعاملات تا
+              نقاط شکست واکنش‌گرا — تا محصولتان بی‌زحمت به نظر برسد.
+            </p>
+          </div>
+          <div class="why-card reveal" style="--delay: 1">
+            <div class="why-number">۰۲</div>
+            <h3>عملکرد اول</h3>
+            <p>
+              سرعت یک ویژگی نیست — یک الزام است. ما برای Core Web Vitals
+              می‌سازیم و زمان بارگذاری زیر یک ثانیه تحویل می‌دهیم.
+            </p>
+          </div>
+          <div class="why-card reveal" style="--delay: 2">
+            <div class="why-number">۰۳</div>
+            <h3>معماری مقیاس‌پذیر</h3>
+            <p>
+              کدی که با شما رشد کند. راهکارهای ما بر پایه‌های محکم با معماری
+              تمیز ساخته شده‌اند و از MVP تا میلیون‌ها کاربر مقیاس می‌شوند.
+            </p>
+          </div>
+          <div class="why-card reveal" style="--delay: 3">
+            <div class="why-number">۰۴</div>
+            <h3>فرآیند شفاف</h3>
+            <p>
+              هیچ جعبه سیاهی وجود ندارد. شما در هر مرحله پیشرفت را می‌بینید با
+              دموهای منظم، ارتباط واضح و دسترسی کامل به کدبیس.
+            </p>
+          </div>
+          <div class="why-card reveal" style="--delay: 4">
+            <div class="why-number">۰۵</div>
+            <h3>تکنولوژی مدرن</h3>
+            <p>
+              ما از ابزارهای آزموده و مدرن استفاده می‌کنیم — نه آزمایش‌های
+              ترندی. استک فناوری شما به‌روز، قابل نگهداری و توسعه‌دهنده‌پسند
+              خواهد بود.
+            </p>
+          </div>
+          <div class="why-card reveal" style="--delay: 5">
+            <div class="why-number">۰۶</div>
+            <h3>مشارکت بلندمدت</h3>
+            <p>
+              ما تأمین‌کننده نیستیم — شریک فنی شماییم. از راه‌اندازی تا مقیاس،
+              ما در موفقیت شما سهیمیم.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Process -->
     <section class="section process-section" id="process">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">روش کار ما</span>
-                <h2 class="section-title">فرآیند <span class="gradient-text">توسعه ما</span></h2>
-                <p class="section-subtitle">روش‌شناسی اثبات‌شده‌ای که ایده‌ها را به محصولات دیجیتال استثنایی تبدیل می‌کند — به‌موقع، در بودجه، فراتر از انتظارات.</p>
-            </div>
-            <div class="process-timeline">
-                <div class="process-step reveal" style="--delay: 0">
-                    <div class="process-marker">
-                        <div class="process-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-                        </div>
-                    </div>
-                    <div class="process-content">
-                        <span class="process-phase">فاز ۰۱</span>
-                        <h3>کشف و استراتژی</h3>
-                        <p>ما عمیقاً وارد کسب‌وکار، مخاطبان و اهداف شما می‌شویم. از طریق کارگاه‌ها و تحقیقات، نقشه راه موفقیت را ترسیم می‌کنیم.</p>
-                    </div>
-                </div>
-                <div class="process-step reveal" style="--delay: 1">
-                    <div class="process-marker">
-                        <div class="process-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
-                        </div>
-                    </div>
-                    <div class="process-content">
-                        <span class="process-phase">فاز ۰۲</span>
-                        <h3>طراحی و نمونه‌سازی</h3>
-                        <p>از وایرفریم تا طراحی با وفاداری بالا، هر صفحه را با هدف می‌سازیم. نمونه‌های تعاملی به شما اجازه می‌دهند محصول را قبل از نوشتن کد حس کنید.</p>
-                    </div>
-                </div>
-                <div class="process-step reveal" style="--delay: 2">
-                    <div class="process-marker">
-                        <div class="process-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
-                        </div>
-                    </div>
-                    <div class="process-content">
-                        <span class="process-phase">فاز ۰۳</span>
-                        <h3>توسعه</h3>
-                        <p>کد تمیز و ماژولار با فریمورک‌های مدرن. اسپرینت‌های چابک با دموهای منظم شما را در جریان و در کنترل نگه می‌دارند.</p>
-                    </div>
-                </div>
-                <div class="process-step reveal" style="--delay: 3">
-                    <div class="process-marker">
-                        <div class="process-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
-                        </div>
-                    </div>
-                    <div class="process-content">
-                        <span class="process-phase">فاز ۰۴</span>
-                        <h3>تست و تضمین کیفیت</h3>
-                        <p>تست دقیق در دستگاه‌ها، مرورگرها و سناریوهای مختلف. ممیزی عملکرد، بررسی دسترسی‌پذیری و سخت‌سازی امنیت قبل از راه‌اندازی.</p>
-                    </div>
-                </div>
-                <div class="process-step reveal" style="--delay: 4">
-                    <div class="process-marker">
-                        <div class="process-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
-                        </div>
-                    </div>
-                    <div class="process-content">
-                        <span class="process-phase">فاز ۰۵</span>
-                        <h3>راه‌اندازی و پشتیبانی</h3>
-                        <p>استقرار روان با صفر زمان از کارافتادگی. پایش پس از راه‌اندازی، بهینه‌سازی و پشتیبانی مستمر برای جلو ماندن از رقبا.</p>
-                    </div>
-                </div>
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">روش کار ما</span>
+          <h2 class="section-title">
+            فرآیند <span class="gradient-text">توسعه ما</span>
+          </h2>
+          <p class="section-subtitle">
+            روش‌شناسی اثبات‌شده‌ای که ایده‌ها را به محصولات دیجیتال استثنایی
+            تبدیل می‌کند — به‌موقع، در بودجه، فراتر از انتظارات.
+          </p>
         </div>
+        <div class="process-timeline">
+          <div class="process-step reveal" style="--delay: 0">
+            <div class="process-marker">
+              <div class="process-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div class="process-content">
+              <span class="process-phase">فاز ۰۱</span>
+              <h3>کشف و استراتژی</h3>
+              <p>
+                ما عمیقاً وارد کسب‌وکار، مخاطبان و اهداف شما می‌شویم. از طریق
+                کارگاه‌ها و تحقیقات، نقشه راه موفقیت را ترسیم می‌کنیم.
+              </p>
+            </div>
+          </div>
+          <div class="process-step reveal" style="--delay: 1">
+            <div class="process-marker">
+              <div class="process-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div class="process-content">
+              <span class="process-phase">فاز ۰۲</span>
+              <h3>طراحی و نمونه‌سازی</h3>
+              <p>
+                از وایرفریم تا طراحی با وفاداری بالا، هر صفحه را با هدف
+                می‌سازیم. نمونه‌های تعاملی به شما اجازه می‌دهند محصول را قبل از
+                نوشتن کد حس کنید.
+              </p>
+            </div>
+          </div>
+          <div class="process-step reveal" style="--delay: 2">
+            <div class="process-marker">
+              <div class="process-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+                </svg>
+              </div>
+            </div>
+            <div class="process-content">
+              <span class="process-phase">فاز ۰۳</span>
+              <h3>توسعه</h3>
+              <p>
+                کد تمیز و ماژولار با فریمورک‌های مدرن. اسپرینت‌های چابک با
+                دموهای منظم شما را در جریان و در کنترل نگه می‌دارند.
+              </p>
+            </div>
+          </div>
+          <div class="process-step reveal" style="--delay: 3">
+            <div class="process-marker">
+              <div class="process-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                  <path d="M22 4L12 14.01l-3-3" />
+                </svg>
+              </div>
+            </div>
+            <div class="process-content">
+              <span class="process-phase">فاز ۰۴</span>
+              <h3>تست و تضمین کیفیت</h3>
+              <p>
+                تست دقیق در دستگاه‌ها، مرورگرها و سناریوهای مختلف. ممیزی عملکرد،
+                بررسی دسترسی‌پذیری و سخت‌سازی امنیت قبل از راه‌اندازی.
+              </p>
+            </div>
+          </div>
+          <div class="process-step reveal" style="--delay: 4">
+            <div class="process-marker">
+              <div class="process-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" />
+                </svg>
+              </div>
+            </div>
+            <div class="process-content">
+              <span class="process-phase">فاز ۰۵</span>
+              <h3>راه‌اندازی و پشتیبانی</h3>
+              <p>
+                استقرار روان با صفر زمان از کارافتادگی. پایش پس از راه‌اندازی،
+                بهینه‌سازی و پشتیبانی مستمر برای جلو ماندن از رقبا.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Portfolio -->
     <section class="section portfolio-section" id="portfolio">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">آثار ما</span>
-                <h2 class="section-title">پروژه‌های <span class="gradient-text">برجسته</span></h2>
-                <p class="section-subtitle">گزیده‌ای از کارهای اخیر ما در صنایع مختلف. هر پروژه گواهی بر تعهد ما به تعالی است.</p>
-            </div>
-            <div class="portfolio-grid">
-                <article class="portfolio-card reveal" style="--delay: 0">
-                    <div class="portfolio-preview">
-                        <div class="portfolio-placeholder" style="--accent: #6A1E55">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-                        </div>
-                        <div class="portfolio-overlay">
-                            <a href="#" class="btn btn-sm btn-primary">مشاهده مطالعه موردی</a>
-                        </div>
-                    </div>
-                    <div class="portfolio-info">
-                        <div class="portfolio-tags">
-                            <span class="tag">فروشگاهی</span>
-                            <span class="tag">React</span>
-                            <span class="tag">Node.js</span>
-                        </div>
-                        <h3>بازار لوکس</h3>
-                        <p>پلتفرم فروشگاهی مد با پیشنهادات هوشمند مبتنی بر AI و تجربه پرداخت بی‌نقص.</p>
-                    </div>
-                </article>
-                <article class="portfolio-card reveal" style="--delay: 1">
-                    <div class="portfolio-preview">
-                        <div class="portfolio-placeholder" style="--accent: #A64D79">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M2 12h20"/></svg>
-                        </div>
-                        <div class="portfolio-overlay">
-                            <a href="#" class="btn btn-sm btn-primary">مشاهده مطالعه موردی</a>
-                        </div>
-                    </div>
-                    <div class="portfolio-info">
-                        <div class="portfolio-tags">
-                            <span class="tag">SaaS</span>
-                            <span class="tag">Next.js</span>
-                            <span class="tag">PostgreSQL</span>
-                        </div>
-                        <h3>داشبورد تحلیل‌پرو</h3>
-                        <p>پلتفرم تحلیلی بلادرنگ با پردازش بیش از ۱۰ میلیون رویداد روزانه و تجسم داده‌های زیبا.</p>
-                    </div>
-                </article>
-                <article class="portfolio-card reveal" style="--delay: 2">
-                    <div class="portfolio-preview">
-                        <div class="portfolio-placeholder" style="--accent: #3B1C32">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
-                        </div>
-                        <div class="portfolio-overlay">
-                            <a href="#" class="btn btn-sm btn-primary">مشاهده مطالعه موردی</a>
-                        </div>
-                    </div>
-                    <div class="portfolio-info">
-                        <div class="portfolio-tags">
-                            <span class="tag">املاک</span>
-                            <span class="tag">Vue.js</span>
-                            <span class="tag">Maps API</span>
-                        </div>
-                        <h3>پلتفرم نست‌فایندر</h3>
-                        <p>پلتفرم جستجوی ملک مدرن با تور مجازی، ماشین‌حساب وام و تطبیق با مشاور.</p>
-                    </div>
-                </article>
-                <article class="portfolio-card reveal" style="--delay: 3">
-                    <div class="portfolio-preview">
-                        <div class="portfolio-placeholder" style="--accent: #5A184A">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-                        </div>
-                        <div class="portfolio-overlay">
-                            <a href="#" class="btn btn-sm btn-primary">مشاهده مطالعه موردی</a>
-                        </div>
-                    </div>
-                    <div class="portfolio-info">
-                        <div class="portfolio-tags">
-                            <span class="tag">سلامت</span>
-                            <span class="tag">React</span>
-                            <span class="tag">HIPAA</span>
-                        </div>
-                        <h3>مدکانکت تله‌هلث</h3>
-                        <p>پلتفرم پزشکی از راه دور سازگار با HIPAA که بیماران و پزشکان را از طریق مشاوره ویدیویی امن متصل می‌کند.</p>
-                    </div>
-                </article>
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">آثار ما</span>
+          <h2 class="section-title">
+            پروژه‌های <span class="gradient-text">برجسته</span>
+          </h2>
+          <p class="section-subtitle">
+            گزیده‌ای از کارهای اخیر ما در صنایع مختلف. هر پروژه گواهی بر تعهد ما
+            به تعالی است.
+          </p>
         </div>
+        <div class="portfolio-grid">
+          <article class="portfolio-card reveal" style="--delay: 0">
+            <div class="portfolio-preview">
+              <div class="portfolio-placeholder" style="--accent: #6a1e55">
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                >
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8M12 17v4" />
+                </svg>
+              </div>
+              <div class="portfolio-overlay">
+                <a href="#" class="btn btn-sm btn-primary"
+                  >مشاهده مطالعه موردی</a
+                >
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <div class="portfolio-tags">
+                <span class="tag">فروشگاهی</span>
+                <span class="tag">React</span>
+                <span class="tag">Node.js</span>
+              </div>
+              <h3>بازار لوکس</h3>
+              <p>
+                پلتفرم فروشگاهی مد با پیشنهادات هوشمند مبتنی بر AI و تجربه
+                پرداخت بی‌نقص.
+              </p>
+            </div>
+          </article>
+          <article class="portfolio-card reveal" style="--delay: 1">
+            <div class="portfolio-preview">
+              <div class="portfolio-placeholder" style="--accent: #a64d79">
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                >
+                  <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"
+                  />
+                  <path d="M2 12h20" />
+                </svg>
+              </div>
+              <div class="portfolio-overlay">
+                <a href="#" class="btn btn-sm btn-primary"
+                  >مشاهده مطالعه موردی</a
+                >
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <div class="portfolio-tags">
+                <span class="tag">SaaS</span>
+                <span class="tag">Next.js</span>
+                <span class="tag">PostgreSQL</span>
+              </div>
+              <h3>داشبورد تحلیل‌پرو</h3>
+              <p>
+                پلتفرم تحلیلی بلادرنگ با پردازش بیش از ۱۰ میلیون رویداد روزانه و
+                تجسم داده‌های زیبا.
+              </p>
+            </div>
+          </article>
+          <article class="portfolio-card reveal" style="--delay: 2">
+            <div class="portfolio-preview">
+              <div class="portfolio-placeholder" style="--accent: #3b1c32">
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                >
+                  <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                  <path d="M9 22V12h6v10" />
+                </svg>
+              </div>
+              <div class="portfolio-overlay">
+                <a href="#" class="btn btn-sm btn-primary"
+                  >مشاهده مطالعه موردی</a
+                >
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <div class="portfolio-tags">
+                <span class="tag">املاک</span>
+                <span class="tag">Vue.js</span>
+                <span class="tag">Maps API</span>
+              </div>
+              <h3>پلتفرم نست‌فایندر</h3>
+              <p>
+                پلتفرم جستجوی ملک مدرن با تور مجازی، ماشین‌حساب وام و تطبیق با
+                مشاور.
+              </p>
+            </div>
+          </article>
+          <article class="portfolio-card reveal" style="--delay: 3">
+            <div class="portfolio-preview">
+              <div class="portfolio-placeholder" style="--accent: #5a184a">
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                >
+                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+                </svg>
+              </div>
+              <div class="portfolio-overlay">
+                <a href="#" class="btn btn-sm btn-primary"
+                  >مشاهده مطالعه موردی</a
+                >
+              </div>
+            </div>
+            <div class="portfolio-info">
+              <div class="portfolio-tags">
+                <span class="tag">سلامت</span>
+                <span class="tag">React</span>
+                <span class="tag">HIPAA</span>
+              </div>
+              <h3>مدکانکت تله‌هلث</h3>
+              <p>
+                پلتفرم پزشکی از راه دور سازگار با HIPAA که بیماران و پزشکان را
+                از طریق مشاوره ویدیویی امن متصل می‌کند.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- Technologies -->
     <section class="section tech-section" id="tech">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">استک ما</span>
-                <h2 class="section-title">تکنولوژی‌هایی که <span class="gradient-text">بر آن‌ها تسلط داریم</span></h2>
-                <p class="section-subtitle">ما ابزارهایی انتخاب می‌کنیم که اثبات‌شده، با عملکرد بالا و ماندگار هستند — نه صرفاً ترند توییتر.</p>
-            </div>
-            <div class="tech-grid">
-                <div class="tech-card reveal" style="--delay: 0">
-                    <div class="tech-logo">
-                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M14.23 12.004a2.236 2.236 0 01-2.235 2.236 2.236 2.236 0 01-2.236-2.236 2.236 2.236 0 012.235-2.236 2.236 2.236 0 012.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.31 0-.594.064-.838.189-.91.478-1.266 1.79-.856 3.699.057.26.121.52.19.78C3.99 6.494 2.823 7.564 2.4 8.71c-.232.627-.116 1.22.325 1.638.35.33.87.508 1.47.508.51 0 1.075-.14 1.678-.396a12.15 12.15 0 00.678-.32 11.86 11.86 0 005.346 1.268h.006c1.986 0 3.81-.46 5.344-1.267.22.136.448.264.682.322.603.257 1.168.397 1.677.397.6 0 1.12-.178 1.47-.507.442-.418.557-1.012.326-1.638-.424-1.147-1.59-2.217-3.22-2.706.068-.26.132-.52.188-.78.41-1.91.054-3.22-.856-3.7a1.825 1.825 0 00-.838-.188z"/></svg>
-                    </div>
-                    <span>React</span>
-                </div>
-                <div class="tech-card reveal" style="--delay: 1">
-                    <div class="tech-logo">
-                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M1 21L12 2l11 19H1zm2.46-2h17.08L12 5.47 3.46 19z"/></svg>
-                    </div>
-                    <span>Next.js</span>
-                </div>
-                <div class="tech-card reveal" style="--delay: 2">
-                    <div class="tech-logo">
-                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 6.036a5.885 5.885 0 00-5.964 5.964A5.885 5.885 0 0012 17.964 5.885 5.885 0 0017.964 12 5.885 5.885 0 0012 6.036zm0 9.6A3.636 3.636 0 018.364 12 3.636 3.636 0 0112 8.364 3.636 3.636 0 0115.636 12 3.636 3.636 0 0112 15.636z"/></svg>
-                    </div>
-                    <span>Vue.js</span>
-                </div>
-                <div class="tech-card reveal" style="--delay: 3">
-                    <div class="tech-logo">
-                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M11.998 24c-.321 0-.634-.084-.913-.243C5.674 20.584 2 16.567 2 12.048c0-3.106 2.65-5.664 5.926-5.664 1.88 0 3.604.867 4.073 2.474.47-1.607 2.193-2.474 4.074-2.474C19.349 6.384 22 8.942 22 12.048c0 4.52-3.674 8.536-9.089 11.709a1.89 1.89 0 01-.913.243z"/></svg>
-                    </div>
-                    <span>Node.js</span>
-                </div>
-                <div class="tech-card reveal" style="--delay: 4">
-                    <div class="tech-logo">
-                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M1 12.5L12 3l11 9.5-4 3.5V21H5v-5l-4-3.5z"/></svg>
-                    </div>
-                    <span>TypeScript</span>
-                </div>
-                <div class="tech-card reveal" style="--delay: 5">
-                    <div class="tech-logo">
-                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><path d="M12 6v6l4 2"/></svg>
-                    </div>
-                    <span>Python</span>
-                </div>
-                <div class="tech-card reveal" style="--delay: 6">
-                    <div class="tech-logo">
-                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
-                    </div>
-                    <span>PostgreSQL</span>
-                </div>
-                <div class="tech-card reveal" style="--delay: 7">
-                    <div class="tech-logo">
-                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                    </div>
-                    <span>Docker</span>
-                </div>
-                <div class="tech-card reveal" style="--delay: 8">
-                    <div class="tech-logo">
-                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                    </div>
-                    <span>AWS</span>
-                </div>
-                <div class="tech-card reveal" style="--delay: 9">
-                    <div class="tech-logo">
-                        <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
-                    </div>
-                    <span>Figma</span>
-                </div>
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">استک ما</span>
+          <h2 class="section-title">
+            تکنولوژی‌هایی که
+            <span class="gradient-text">بر آن‌ها تسلط داریم</span>
+          </h2>
+          <p class="section-subtitle">
+            ما ابزارهایی انتخاب می‌کنیم که اثبات‌شده، با عملکرد بالا و ماندگار
+            هستند — نه صرفاً ترند توییتر.
+          </p>
         </div>
+        <div class="tech-grid">
+          <div class="tech-card reveal" style="--delay: 0">
+            <div class="tech-logo">
+              <svg
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                fill="currentColor"
+              >
+                <path
+                  d="M14.23 12.004a2.236 2.236 0 01-2.235 2.236 2.236 2.236 0 01-2.236-2.236 2.236 2.236 0 012.235-2.236 2.236 2.236 0 012.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.31 0-.594.064-.838.189-.91.478-1.266 1.79-.856 3.699.057.26.121.52.19.78C3.99 6.494 2.823 7.564 2.4 8.71c-.232.627-.116 1.22.325 1.638.35.33.87.508 1.47.508.51 0 1.075-.14 1.678-.396a12.15 12.15 0 00.678-.32 11.86 11.86 0 005.346 1.268h.006c1.986 0 3.81-.46 5.344-1.267.22.136.448.264.682.322.603.257 1.168.397 1.677.397.6 0 1.12-.178 1.47-.507.442-.418.557-1.012.326-1.638-.424-1.147-1.59-2.217-3.22-2.706.068-.26.132-.52.188-.78.41-1.91.054-3.22-.856-3.7a1.825 1.825 0 00-.838-.188z"
+                />
+              </svg>
+            </div>
+            <span>React</span>
+          </div>
+          <div class="tech-card reveal" style="--delay: 1">
+            <div class="tech-logo">
+              <svg
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                fill="currentColor"
+              >
+                <path d="M1 21L12 2l11 19H1zm2.46-2h17.08L12 5.47 3.46 19z" />
+              </svg>
+            </div>
+            <span>Next.js</span>
+          </div>
+          <div class="tech-card reveal" style="--delay: 2">
+            <div class="tech-logo">
+              <svg
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 6.036a5.885 5.885 0 00-5.964 5.964A5.885 5.885 0 0012 17.964 5.885 5.885 0 0017.964 12 5.885 5.885 0 0012 6.036zm0 9.6A3.636 3.636 0 018.364 12 3.636 3.636 0 0112 8.364 3.636 3.636 0 0115.636 12 3.636 3.636 0 0112 15.636z"
+                />
+              </svg>
+            </div>
+            <span>Vue.js</span>
+          </div>
+          <div class="tech-card reveal" style="--delay: 3">
+            <div class="tech-logo">
+              <svg
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                fill="currentColor"
+              >
+                <path
+                  d="M11.998 24c-.321 0-.634-.084-.913-.243C5.674 20.584 2 16.567 2 12.048c0-3.106 2.65-5.664 5.926-5.664 1.88 0 3.604.867 4.073 2.474.47-1.607 2.193-2.474 4.074-2.474C19.349 6.384 22 8.942 22 12.048c0 4.52-3.674 8.536-9.089 11.709a1.89 1.89 0 01-.913.243z"
+                />
+              </svg>
+            </div>
+            <span>Node.js</span>
+          </div>
+          <div class="tech-card reveal" style="--delay: 4">
+            <div class="tech-logo">
+              <svg
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                fill="currentColor"
+              >
+                <path d="M1 12.5L12 3l11 9.5-4 3.5V21H5v-5l-4-3.5z" />
+              </svg>
+            </div>
+            <span>TypeScript</span>
+          </div>
+          <div class="tech-card reveal" style="--delay: 5">
+            <div class="tech-logo">
+              <svg
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"
+                />
+                <path d="M12 6v6l4 2" />
+              </svg>
+            </div>
+            <span>Python</span>
+          </div>
+          <div class="tech-card reveal" style="--delay: 6">
+            <div class="tech-logo">
+              <svg
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"
+                />
+              </svg>
+            </div>
+            <span>PostgreSQL</span>
+          </div>
+          <div class="tech-card reveal" style="--delay: 7">
+            <div class="tech-logo">
+              <svg
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                />
+              </svg>
+            </div>
+            <span>Docker</span>
+          </div>
+          <div class="tech-card reveal" style="--delay: 8">
+            <div class="tech-logo">
+              <svg
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                />
+              </svg>
+            </div>
+            <span>AWS</span>
+          </div>
+          <div class="tech-card reveal" style="--delay: 9">
+            <div class="tech-logo">
+              <svg
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"
+                />
+              </svg>
+            </div>
+            <span>Figma</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Pricing -->
     <section class="section pricing-section" id="pricing">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">تعرفه‌ها</span>
-                <h2 class="section-title">قیمت‌گذاری <span class="gradient-text">شفاف و صادقانه</span></h2>
-                <p class="section-subtitle">بدون هزینه پنهان، بدون غافلگیری. پلنی متناسب با مرحله‌تان انتخاب کنید. هر پلن شامل تعهد ما به کیفیت است.</p>
-            </div>
-            <div class="pricing-grid">
-                <article class="pricing-card reveal" style="--delay: 0">
-                    <div class="pricing-header">
-                        <span class="pricing-name">پایه</span>
-                        <div class="pricing-price">
-                            <span class="pricing-currency">$</span>
-                            <span class="pricing-amount">۲,۵۰۰</span>
-                        </div>
-                        <span class="pricing-period">شروع از</span>
-                    </div>
-                    <ul class="pricing-features">
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> طراحی واکنش‌گرای اختصاصی</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> تا ۵ صفحه</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> بهینه‌سازی موبایل</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> راه‌اندازی اولیه SEO</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> فرم تماس</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> ۳۰ روز پشتیبانی</li>
-                    </ul>
-                    <a href="#contact" class="btn btn-outline btn-block">شروع کنید</a>
-                </article>
-                <article class="pricing-card pricing-card-featured reveal" style="--delay: 1">
-                    <div class="pricing-badge">محبوب‌ترین</div>
-                    <div class="pricing-header">
-                        <span class="pricing-name">حرفه‌ای</span>
-                        <div class="pricing-price">
-                            <span class="pricing-currency">$</span>
-                            <span class="pricing-amount">۶,۵۰۰</span>
-                        </div>
-                        <span class="pricing-period">شروع از</span>
-                    </div>
-                    <ul class="pricing-features">
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> همه‌چیز در پلن پایه</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> تا ۱۵ صفحه</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> یکپارچگی CMS</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> SEO پیشرفته و آنالیتیکس</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> بهینه‌سازی عملکرد</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> ۹۰ روز پشتیبانی</li>
-                    </ul>
-                    <a href="#contact" class="btn btn-primary btn-block">شروع کنید</a>
-                </article>
-                <article class="pricing-card reveal" style="--delay: 2">
-                    <div class="pricing-header">
-                        <span class="pricing-name">سازمانی</span>
-                        <div class="pricing-price">
-                            <span class="pricing-amount" style="font-size: 2.5rem">سفارشی</span>
-                        </div>
-                        <span class="pricing-period">متناسب با نیاز شما</span>
-                    </div>
-                    <ul class="pricing-features">
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> همه‌چیز در پلن حرفه‌ای</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> صفحات و امکانات نامحدود</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></ svg> وب‌اپلیکیشن اختصاصی</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> یکپارچگی API</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> مدیر پروژه اختصاصی</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> ۱۲ ماه پشتیبانی ویژه</li>
-                    </ul>
-                    <a href="#contact" class="btn btn-outline btn-block">تماس بگیرید</a>
-                </article>
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">تعرفه‌ها</span>
+          <h2 class="section-title">
+            قیمت‌گذاری <span class="gradient-text">شفاف و صادقانه</span>
+          </h2>
+          <p class="section-subtitle">
+            بدون هزینه پنهان، بدون غافلگیری. پلنی متناسب با مرحله‌تان انتخاب
+            کنید. هر پلن شامل تعهد ما به کیفیت است.
+          </p>
         </div>
+        <div class="pricing-grid">
+          <article class="pricing-card reveal" style="--delay: 0">
+            <div class="pricing-header">
+              <span class="pricing-name">پایه</span>
+              <div class="pricing-price">
+                <span class="pricing-currency">$</span>
+                <span class="pricing-amount">۲,۵۰۰</span>
+              </div>
+              <span class="pricing-period">شروع از</span>
+            </div>
+            <ul class="pricing-features">
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                طراحی واکنش‌گرای اختصاصی
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                تا ۵ صفحه
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                بهینه‌سازی موبایل
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                راه‌اندازی اولیه SEO
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                فرم تماس
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                ۳۰ روز پشتیبانی
+              </li>
+            </ul>
+            <a href="#contact" class="btn btn-outline btn-block">شروع کنید</a>
+          </article>
+          <article
+            class="pricing-card pricing-card-featured reveal"
+            style="--delay: 1"
+          >
+            <div class="pricing-badge">محبوب‌ترین</div>
+            <div class="pricing-header">
+              <span class="pricing-name">حرفه‌ای</span>
+              <div class="pricing-price">
+                <span class="pricing-currency">$</span>
+                <span class="pricing-amount">۶,۵۰۰</span>
+              </div>
+              <span class="pricing-period">شروع از</span>
+            </div>
+            <ul class="pricing-features">
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                همه‌چیز در پلن پایه
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                تا ۱۵ صفحه
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                یکپارچگی CMS
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                SEO پیشرفته و آنالیتیکس
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                بهینه‌سازی عملکرد
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                ۹۰ روز پشتیبانی
+              </li>
+            </ul>
+            <a href="#contact" class="btn btn-primary btn-block">شروع کنید</a>
+          </article>
+          <article class="pricing-card reveal" style="--delay: 2">
+            <div class="pricing-header">
+              <span class="pricing-name">سازمانی</span>
+              <div class="pricing-price">
+                <span class="pricing-amount" style="font-size: 2.5rem"
+                  >سفارشی</span
+                >
+              </div>
+              <span class="pricing-period">متناسب با نیاز شما</span>
+            </div>
+            <ul class="pricing-features">
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                همه‌چیز در پلن حرفه‌ای
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                صفحات و امکانات نامحدود
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                وب‌اپلیکیشن اختصاصی
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                یکپارچگی API
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                مدیر پروژه اختصاصی
+              </li>
+              <li>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                ۱۲ ماه پشتیبانی ویژه
+              </li>
+            </ul>
+            <a href="#contact" class="btn btn-outline btn-block">تماس بگیرید</a>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- Testimonials -->
     <section class="section testimonials-section" id="testimonials">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">نظرات مشتریان</span>
-                <h2 class="section-title">مشتریان ما <span class="gradient-text">چه می‌گویند</span></h2>
-                <p class="section-subtitle">حرف ما را نپذیرید. این‌ها نظرات کسانی است که با ما کار کرده‌اند.</p>
-            </div>
-            <div class="testimonials-grid">
-                <article class="testimonial-card reveal" style="--delay: 0">
-                    <div class="testimonial-stars">★★★★★</div>
-                    <blockquote>
-                        «کد پردیس حضور آنلاین ما را کاملاً متحول کرد. وب‌سایت جدید تبدیل‌ها را ۳۴۰٪ در فصل اول افزایش داد. توجه آن‌ها به جزئیات بی‌نظیر است.»
-                    </blockquote>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">س‌ک</div>
-                        <div>
-                            <strong>سارا کیم</strong>
-                            <span>مدیرعامل، لوکس فشن</span>
-                        </div>
-                    </div>
-                </article>
-                <article class="testimonial-card reveal" style="--delay: 1">
-                    <div class="testimonial-stars">★★★★★</div>
-                    <blockquote>
-                        «کار با کد پردیس مثل داشتن یک تیم داخلی بود. آن‌ها از روز اول چشم‌انداز ما را فهمیدند و محصولی تحویل دادند که فراتر از هر انتظاری بود.»
-                    </blockquote>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">م‌ر</div>
-                        <div>
-                            <strong>مارکوس ریورا</strong>
-                            <span>CTO، تحلیل‌پرو</span>
-                        </div>
-                    </div>
-                </article>
-                <article class="testimonial-card reveal" style="--delay: 2">
-                    <div class="testimonial-stars">★★★★★</div>
-                    <blockquote>
-                        «حرفه‌ای‌ترین تیم توسعه‌ای که تا حالا باهاشون کار کردیم. اونا فقط کد نمی‌نویسن — مشکلات کسب‌وکار رو حل می‌کنن. پلتفرم ما بدون مشکل ۵۰ هزار کاربر روزانه رو مدیریت می‌کنه.»
-                    </blockquote>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">ا‌ل</div>
-                        <div>
-                            <strong>امیر لاهمانی</strong>
-                            <span>بنیان‌گذار، مدکانکت</span>
-                        </div>
-                    </div>
-                </article>
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">نظرات مشتریان</span>
+          <h2 class="section-title">
+            مشتریان ما <span class="gradient-text">چه می‌گویند</span>
+          </h2>
+          <p class="section-subtitle">
+            حرف ما را نپذیرید. این‌ها نظرات کسانی است که با ما کار کرده‌اند.
+          </p>
         </div>
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal" style="--delay: 0">
+            <div class="testimonial-stars">★★★★★</div>
+            <blockquote>
+              «کد پردیس حضور آنلاین ما را کاملاً متحول کرد. وب‌سایت جدید
+              تبدیل‌ها را ۳۴۰٪ در فصل اول افزایش داد. توجه آن‌ها به جزئیات
+              بی‌نظیر است.»
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">س‌ک</div>
+              <div>
+                <strong>سارا کیم</strong>
+                <span>مدیرعامل، لوکس فشن</span>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card reveal" style="--delay: 1">
+            <div class="testimonial-stars">★★★★★</div>
+            <blockquote>
+              «کار با کد پردیس مثل داشتن یک تیم داخلی بود. آن‌ها از روز اول
+              چشم‌انداز ما را فهمیدند و محصولی تحویل دادند که فراتر از هر
+              انتظاری بود.»
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">م‌ر</div>
+              <div>
+                <strong>مارکوس ریورا</strong>
+                <span>CTO، تحلیل‌پرو</span>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card reveal" style="--delay: 2">
+            <div class="testimonial-stars">★★★★★</div>
+            <blockquote>
+              «حرفه‌ای‌ترین تیم توسعه‌ای که تا حالا باهاشون کار کردیم. اونا فقط
+              کد نمی‌نویسن — مشکلات کسب‌وکار رو حل می‌کنن. پلتفرم ما بدون مشکل
+              ۵۰ هزار کاربر روزانه رو مدیریت می‌کنه.»
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">ا‌ل</div>
+              <div>
+                <strong>امیر لاهمانی</strong>
+                <span>بنیان‌گذار، مدکانکت</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- FAQ -->
     <section class="section faq-section" id="faq">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">سوالات متداول</span>
-                <h2 class="section-title">پرسش‌های <span class="gradient-text">پرتکرار</span></h2>
-                <p class="section-subtitle">هر آنچه قبل از شروع همکاری باید بدانید.</p>
-            </div>
-            <div class="faq-list">
-                <details class="faq-item reveal" style="--delay: 0">
-                    <summary>
-                        <span>یک پروژه معمولاً چقدر زمان می‌برد؟</span>
-                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                    </summary>
-                    <div class="faq-answer">
-                        <p>زمان‌بندی بسته به دامنه پروژه متفاوت است. یک وب‌سایت استاندارد ۴ تا ۸ هفته طول می‌کشد. وب‌اپلیکیشن‌های پیچیده ممکن است ۳ تا ۶ ماه زمان ببرند. ما زمان‌بندی دقیق را در فاز کشف ارائه می‌دهیم و همیشه به ددلاین‌ها پایبندیم.</p>
-                    </div>
-                </details>
-                <details class="faq-item reveal" style="--delay: 1">
-                    <summary>
-                        <span>آیا با مشتریان بین‌المللی کار می‌کنید؟</span>
-                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                    </summary>
-                    <div class="faq-answer">
-                        <p>قطعاً! ما با مشتریانی در سراسر جهان همکاری می‌کنیم. تیم ما با ارتباطات ناهمزمان راحت است و برنامه جلسات را با مناطق زمانی مختلف تنظیم می‌کند.</p>
-                    </div>
-                </details>
-                <details class="faq-item reveal" style="--delay: 2">
-                    <summary>
-                        <span>ساختار پرداخت چگونه است؟</span>
-                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                    </summary>
-                    <div class="faq-answer">
-                        <p>ما معمولاً پرداخت‌ها را در مراحل تقسیم می‌کنیم: ۳۰٪ پیش‌پرداخت، ۴۰٪ در تحویل میانی و ۳۰٪ در اتمام. برای پروژه‌های بزرگ‌تر، می‌توانیم برنامه پرداخت سفارشی طراحی کنیم.</p>
-                    </div>
-                </details>
-                <details class="faq-item reveal" style="--delay: 3">
-                    <summary>
-                        <span>آیا نگهداری مستمر ارائه می‌دهید؟</span>
-                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                    </summary>
-                    <div class="faq-answer">
-                        <p>بله! ما پلن‌های نگهداری انعطاف‌پذیری ارائه می‌دهیم که شامل به‌روزرسانی‌های امنیتی، پایش عملکرد، به‌روزرسانی محتوا و بهبود امکانات می‌شود. ما را شریک فنی بلندمدت خود بدانید.</p>
-                    </div>
-                </details>
-                <details class="faq-item reveal" style="--delay: 4">
-                    <summary>
-                        <span>آیا می‌توانید با استک فنی موجود ما کار کنید؟</span>
-                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                    </summary>
-                    <div class="faq-answer">
-                        <p>در اکثر موارد، بله. ما با طیف وسیعی از تکنولوژی‌ها و پلتفرم‌ها تجربه داریم. در فاز کشف، استک فعلی شما را ارزیابی و بهترین مسیر را پیشنهاد می‌دهیم — چه روی موجود بسازیم چه از صفر شروع کنیم.</p>
-                    </div>
-                </details>
-                <details class="faq-item reveal" style="--delay: 5">
-                    <summary>
-                        <span>اگر بعد از راه‌اندازی نیاز به تغییر داشته باشم چه؟</span>
-                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                    </summary>
-                    <div class="faq-answer">
-                        <p>هر پروژه شامل یک دوره بازنگری پس از راه‌اندازی است. فراتر از آن، پلن‌های نگهداری ما تغییرات مستمر را پوشش می‌دهند. همچنین ساعات توسعه موردی برای به‌روزرسانی‌ها یا امکانات جدید ارائه می‌دهیم.</p>
-                    </div>
-                </details>
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">سوالات متداول</span>
+          <h2 class="section-title">
+            پرسش‌های <span class="gradient-text">پرتکرار</span>
+          </h2>
+          <p class="section-subtitle">
+            هر آنچه قبل از شروع همکاری باید بدانید.
+          </p>
         </div>
+        <div class="faq-list">
+          <details class="faq-item reveal" style="--delay: 0">
+            <summary>
+              <span>یک پروژه معمولاً چقدر زمان می‌برد؟</span>
+              <svg
+                class="faq-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                زمان‌بندی بسته به دامنه پروژه متفاوت است. یک وب‌سایت استاندارد ۴
+                تا ۸ هفته طول می‌کشد. وب‌اپلیکیشن‌های پیچیده ممکن است ۳ تا ۶ ماه
+                زمان ببرند. ما زمان‌بندی دقیق را در فاز کشف ارائه می‌دهیم و
+                همیشه به ددلاین‌ها پایبندیم.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal" style="--delay: 1">
+            <summary>
+              <span>آیا با مشتریان بین‌المللی کار می‌کنید؟</span>
+              <svg
+                class="faq-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                قطعاً! ما با مشتریانی در سراسر جهان همکاری می‌کنیم. تیم ما با
+                ارتباطات ناهمزمان راحت است و برنامه جلسات را با مناطق زمانی
+                مختلف تنظیم می‌کند.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal" style="--delay: 2">
+            <summary>
+              <span>ساختار پرداخت چگونه است؟</span>
+              <svg
+                class="faq-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                ما معمولاً پرداخت‌ها را در مراحل تقسیم می‌کنیم: ۳۰٪ پیش‌پرداخت،
+                ۴۰٪ در تحویل میانی و ۳۰٪ در اتمام. برای پروژه‌های بزرگ‌تر،
+                می‌توانیم برنامه پرداخت سفارشی طراحی کنیم.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal" style="--delay: 3">
+            <summary>
+              <span>آیا نگهداری مستمر ارائه می‌دهید؟</span>
+              <svg
+                class="faq-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                بله! ما پلن‌های نگهداری انعطاف‌پذیری ارائه می‌دهیم که شامل
+                به‌روزرسانی‌های امنیتی، پایش عملکرد، به‌روزرسانی محتوا و بهبود
+                امکانات می‌شود. ما را شریک فنی بلندمدت خود بدانید.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal" style="--delay: 4">
+            <summary>
+              <span>آیا می‌توانید با استک فنی موجود ما کار کنید؟</span>
+              <svg
+                class="faq-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                در اکثر موارد، بله. ما با طیف وسیعی از تکنولوژی‌ها و پلتفرم‌ها
+                تجربه داریم. در فاز کشف، استک فعلی شما را ارزیابی و بهترین مسیر
+                را پیشنهاد می‌دهیم — چه روی موجود بسازیم چه از صفر شروع کنیم.
+              </p>
+            </div>
+          </details>
+          <details class="faq-item reveal" style="--delay: 5">
+            <summary>
+              <span>اگر بعد از راه‌اندازی نیاز به تغییر داشته باشم چه؟</span>
+              <svg
+                class="faq-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                هر پروژه شامل یک دوره بازنگری پس از راه‌اندازی است. فراتر از آن،
+                پلن‌های نگهداری ما تغییرات مستمر را پوشش می‌دهند. همچنین ساعات
+                توسعه موردی برای به‌روزرسانی‌ها یا امکانات جدید ارائه می‌دهیم.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
     </section>
 
     <!-- Contact -->
     <section class="section contact-section" id="contact">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">تماس با ما</span>
-                <h2 class="section-title">بیایید چیز شگفت‌انگیزی <span class="gradient-text">بسازیم</span></h2>
-                <p class="section-subtitle">پروژه‌ای در ذهن دارید؟ ما عاشق شنیدنش هستیم. پیام بگذارید و ظرف ۲۴ ساعت پاسخ می‌دهیم.</p>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-info reveal-right">
-                    <div class="contact-card">
-                        <div class="contact-card-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        </div>
-                        <div>
-                            <h4>آدرس</h4>
-                            <p>تهران، ایران<br>منطقه نوآوری، هاب فناوری</p>
-                        </div>
-                    </div>
-                    <div class="contact-card">
-                        <div class="contact-card-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
-                        </div>
-                        <div>
-                            <h4>ایمیل</h4>
-                            <p>hello@codepardis.com<br>support@codepardis.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-card">
-                        <div class="contact-card-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-                        </div>
-                        <div>
-                            <h4>تلفن</h4>
-                            <p>۰۲۱-۱۲۳۴۵۶۷۸<br>شنبه تا پنجشنبه، ۹ تا ۱۸</p>
-                        </div>
-                    </div>
-                    <div class="contact-social">
-                        <a href="#" class="social-link" aria-label="توییتر">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                        </a>
-                        <a href="#" class="social-link" aria-label="لینکدین">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                        </a>
-                        <a href="#" class="social-link" aria-label="گیت‌هاب">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                        </a>
-                        <a href="#" class="social-link" aria-label="دریبل">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308a10.174 10.174 0 004.392-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.025-8.04 6.4a10.15 10.15 0 006.29 2.166c1.42 0 2.77-.29 4.006-.816zm-11.62-2.58c.232-.4 3.045-5.055 8.332-6.765.135-.045.27-.084.405-.12-.26-.585-.54-1.167-.832-1.74C7.17 11.775 2.206 11.71 1.756 11.7l-.004.312c0 2.633.998 5.037 2.634 6.855zm-2.42-8.955c.46.008 4.683.026 9.477-1.248-1.698-3.018-3.53-5.558-3.8-5.928-2.868 1.35-5.01 3.99-5.676 7.17zM9.6 2.052c.282.38 2.145 2.914 3.822 6 3.645-1.365 5.19-3.44 5.373-3.702A10.15 10.15 0 0012 1.822c-.83 0-1.632.08-2.4.23zm10.335 3.483c-.218.29-1.91 2.493-5.724 4.04.24.49.47.985.68 1.486.08.18.15.36.22.53 3.41-.43 6.8.26 7.14.33-.02-2.42-.88-4.64-2.31-6.38z"/></svg>
-                        </a>
-                    </div>
-                    <div class="map-placeholder">
-                        <div class="map-inner">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                            <span>نقشه تعاملی</span>
-                        </div>
-                    </div>
-                </div>
-                <form class="contact-form reveal-left" id="contactForm" novalidate>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="name">نام و نام خانوادگی</label>
-                            <input type="text" id="name" name="name" placeholder="علی محمدی" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">ایمیل</label>
-                            <input type="email" id="email" name="email" placeholder="ali@example.com" required>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="phone">تلفن <span class="optional">(اختیاری)</span></label>
-                            <input type="tel" id="phone" name="phone" placeholder="۰۹۱۲۱۲۳۴۵۶۷">
-                        </div>
-                        <div class="form-group">
-                            <label for="budget">محدوده بودجه</label>
-                            <select id="budget" name="budget">
-                                <option value="" disabled selected>انتخاب بودجه</option>
-                                <option>۲,۵۰۰ – ۵,۰۰۰ دلار</option>
-                                <option>۵,۰۰۰ – ۱۵,۰۰۰ دلار</option>
-                                <option>۱۵,۰۰۰ – ۵۰,۰۰۰ دلار</option>
-                                <option>بالای ۵۰,۰۰۰ دلار</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="service">خدمت مورد نظر</label>
-                        <select id="service" name="service">
-                            <option value="" disabled selected>خدمت را انتخاب کنید</option>
-                            <option>طراحی وب‌سایت</option>
-                            <option>وب‌اپلیکیشن</option>
-                            <option>طراحی UI/UX</option>
-                            <option>فروشگاه آنلاین</option>
-                            <option>بهینه‌سازی SEO</option>
-                            <option>نگهداری و پشتیبانی</option>
-                            <option>سایر</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">جزئیات پروژه</label>
-                        <textarea id="message" name="message" rows="5" placeholder="درباره پروژه، اهداف و زمان‌بندی‌تان بگویید..." required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-block btn-lg">
-                        <span>ارسال پیام</span>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
-                    </button>
-                </form>
-            </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">تماس با ما</span>
+          <h2 class="section-title">
+            بیایید چیز شگفت‌انگیزی <span class="gradient-text">بسازیم</span>
+          </h2>
+          <p class="section-subtitle">
+            پروژه‌ای در ذهن دارید؟ ما عاشق شنیدنش هستیم. پیام بگذارید و ظرف ۲۴
+            ساعت پاسخ می‌دهیم.
+          </p>
         </div>
+        <div class="contact-grid">
+          <div class="contact-info reveal-right">
+            <div class="contact-card">
+              <div class="contact-card-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <h4>آدرس</h4>
+                <p>تهران، ایران<br />منطقه نوآوری، هاب فناوری</p>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-card-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <path d="M22 6l-10 7L2 6" />
+                </svg>
+              </div>
+              <div>
+                <h4>ایمیل</h4>
+                <p>hello@codepardis.com<br />support@codepardis.com</p>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-card-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h4>تلفن</h4>
+                <p>۰۲۱-۱۲۳۴۵۶۷۸<br />شنبه تا پنجشنبه، ۹ تا ۱۸</p>
+              </div>
+            </div>
+            <div class="contact-social">
+              <a href="#" class="social-link" aria-label="توییتر">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                  />
+                </svg>
+              </a>
+              <a href="#" class="social-link" aria-label="لینکدین">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  />
+                </svg>
+              </a>
+              <a href="#" class="social-link" aria-label="گیت‌هاب">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  />
+                </svg>
+              </a>
+              <a href="#" class="social-link" aria-label="دریبل">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308a10.174 10.174 0 004.392-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.025-8.04 6.4a10.15 10.15 0 006.29 2.166c1.42 0 2.77-.29 4.006-.816zm-11.62-2.58c.232-.4 3.045-5.055 8.332-6.765.135-.045.27-.084.405-.12-.26-.585-.54-1.167-.832-1.74C7.17 11.775 2.206 11.71 1.756 11.7l-.004.312c0 2.633.998 5.037 2.634 6.855zm-2.42-8.955c.46.008 4.683.026 9.477-1.248-1.698-3.018-3.53-5.558-3.8-5.928-2.868 1.35-5.01 3.99-5.676 7.17zM9.6 2.052c.282.38 2.145 2.914 3.822 6 3.645-1.365 5.19-3.44 5.373-3.702A10.15 10.15 0 0012 1.822c-.83 0-1.632.08-2.4.23zm10.335 3.483c-.218.29-1.91 2.493-5.724 4.04.24.49.47.985.68 1.486.08.18.15.36.22.53 3.41-.43 6.8.26 7.14.33-.02-2.42-.88-4.64-2.31-6.38z"
+                  />
+                </svg>
+              </a>
+            </div>
+            <div class="map-placeholder">
+              <div class="map-inner">
+                <svg
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>نقشه تعاملی</span>
+              </div>
+            </div>
+          </div>
+          <form class="contact-form reveal-left" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">نام و نام خانوادگی</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="علی محمدی"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">ایمیل</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="ali@example.com"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone"
+                  >تلفن <span class="optional">(اختیاری)</span></label
+                >
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="۰۹۱۲۱۲۳۴۵۶۷"
+                />
+              </div>
+              <div class="form-group">
+                <label for="budget">محدوده بودجه</label>
+                <select id="budget" name="budget">
+                  <option value="" disabled selected>انتخاب بودجه</option>
+                  <option>۲,۵۰۰ – ۵,۰۰۰ دلار</option>
+                  <option>۵,۰۰۰ – ۱۵,۰۰۰ دلار</option>
+                  <option>۱۵,۰۰۰ – ۵۰,۰۰۰ دلار</option>
+                  <option>بالای ۵۰,۰۰۰ دلار</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="service">خدمت مورد نظر</label>
+              <select id="service" name="service">
+                <option value="" disabled selected>خدمت را انتخاب کنید</option>
+                <option>طراحی وب‌سایت</option>
+                <option>وب‌اپلیکیشن</option>
+                <option>طراحی UI/UX</option>
+                <option>فروشگاه آنلاین</option>
+                <option>بهینه‌سازی SEO</option>
+                <option>نگهداری و پشتیبانی</option>
+                <option>سایر</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">جزئیات پروژه</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="درباره پروژه، اهداف و زمان‌بندی‌تان بگویید..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              <span>ارسال پیام</span>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer" role="contentinfo">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="#" class="logo" aria-label="خانه کد پردیس">
-                        <img src="../static/images/footer-logo.png" alt="لوگوی کد پردیس" class="logo-img logo-img-footer">
-                    </a>
-                    <p>استودیوی حرفه‌ای طراحی وب و توسعه نرم‌افزار که تجربه‌های دیجیتال الهام‌بخش، پرفورمنس و تبدیل‌محور خلق می‌کند.</p>
-                    <div class="footer-social">
-                        <a href="#" class="social-link" aria-label="توییتر"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-                        <a href="#" class="social-link" aria-label="لینکدین"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-                        <a href="#" class="social-link" aria-label="گیت‌هاب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-                    </div>
-                </div>
-                <div class="footer-col">
-                    <h4>خدمات</h4>
-                    <ul>
-                        <li><a href="#services">طراحی وب‌سایت</a></li>
-                        <li><a href="#services">وب‌اپلیکیشن</a></li>
-                        <li><a href="#services">طراحی UI/UX</a></li>
-                        <li><a href="#services">فروشگاه آنلاین</a></li>
-                        <li><a href="#services">بهینه‌سازی SEO</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>شرکت</h4>
-                    <ul>
-                        <li><a href="#intro">درباره ما</a></li>
-                        <li><a href="#portfolio">نمونه‌کار</a></li>
-                        <li><a href="#process">فرآیند کار</a></li>
-                        <li><a href="#pricing">تعرفه‌ها</a></li>
-                        <li><a href="#contact">تماس</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>خبرنامه</h4>
-                    <p>بینش‌هایی درباره طراحی، توسعه و استراتژی دیجیتال. هرگز اسپم نمی‌فرستیم.</p>
-                    <form class="newsletter-form" aria-label="عضویت در خبرنامه">
-                        <input type="email" placeholder="ایمیل شما" aria-label="ایمیل برای خبرنامه">
-                        <button type="submit" class="btn btn-sm btn-primary" aria-label="عضویت">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </button>
-                    </form>
-                </div>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="logo" aria-label="خانه کد پردیس">
+              <img
+                src="../static/images/footer-logo.png"
+                alt="لوگوی کد پردیس"
+                class="logo-img logo-img-footer"
+              />
+            </a>
+            <p>
+              استودیوی حرفه‌ای طراحی وب و توسعه نرم‌افزار که تجربه‌های دیجیتال
+              الهام‌بخش، پرفورمنس و تبدیل‌محور خلق می‌کند.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link" aria-label="توییتر"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                  /></svg
+              ></a>
+              <a href="#" class="social-link" aria-label="لینکدین"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  /></svg
+              ></a>
+              <a href="#" class="social-link" aria-label="گیت‌هاب"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  /></svg
+              ></a>
             </div>
-            <div class="footer-bottom">
-                <p>© ۱۴۰۵ کد پردیس. تمامی حقوق محفوظ است. ساخته شده با دقت.</p>
-                <div class="footer-links">
-                    <a href="#">سیاست حفظ حریم خصوصی</a>
-                    <a href="#">شرایط استفاده</a>
-                </div>
-            </div>
+          </div>
+          <div class="footer-col">
+            <h4>خدمات</h4>
+            <ul>
+              <li><a href="#services">طراحی وب‌سایت</a></li>
+              <li><a href="#services">وب‌اپلیکیشن</a></li>
+              <li><a href="#services">طراحی UI/UX</a></li>
+              <li><a href="#services">فروشگاه آنلاین</a></li>
+              <li><a href="#services">بهینه‌سازی SEO</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>شرکت</h4>
+            <ul>
+              <li><a href="#intro">درباره ما</a></li>
+              <li><a href="#portfolio">نمونه‌کار</a></li>
+              <li><a href="#process">فرآیند کار</a></li>
+              <li><a href="#pricing">تعرفه‌ها</a></li>
+              <li><a href="#contact">تماس</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>خبرنامه</h4>
+            <p>
+              بینش‌هایی درباره طراحی، توسعه و استراتژی دیجیتال. هرگز اسپم
+              نمی‌فرستیم.
+            </p>
+            <form class="newsletter-form" aria-label="عضویت در خبرنامه">
+              <input
+                type="email"
+                placeholder="ایمیل شما"
+                aria-label="ایمیل برای خبرنامه"
+              />
+              <button
+                type="submit"
+                class="btn btn-sm btn-primary"
+                aria-label="عضویت"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </form>
+          </div>
         </div>
+        <div class="footer-bottom">
+          <p>© ۱۴۰۵ کد پردیس. تمامی حقوق محفوظ است. ساخته شده با دقت.</p>
+          <div class="footer-links">
+            <a href="#">سیاست حفظ حریم خصوصی</a>
+            <a href="#">شرایط استفاده</a>
+          </div>
+        </div>
+      </div>
     </footer>
 
     <script src="../static/js/scripts.js"></script>
-</body>
+    <script src="../static/js/form.js"></script>
+  </body>
 </html>

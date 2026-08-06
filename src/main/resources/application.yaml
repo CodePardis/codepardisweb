@@ -2,7 +2,7 @@ spring:
   application:
     name: codepardis
   datasource:
-    url: jdbc:postgresql://codepardis/codepardis_db
+    url: jdbc:postgresql://localhost/codepardis_db
     username: app_user
     password: Uok9117070145#
 

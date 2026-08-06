@@ -1,13 +1,15 @@
 'use strict'
 
 let form = document.querySelector('#contactForm')
+
 form.addEventListener('submit', async function (event) {
   event.preventDefault()
+
   let formData = new FormData(form)
   let data = Object.fromEntries(formData.entries())
 
   try {
-      let res = await fetch('http://localhost:8080/api/contact', {
+    let res = await fetch('/api/users/contactUs', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -16,11 +18,13 @@ form.addEventListener('submit', async function (event) {
     })
 
     if (!res.ok) {
-        throw new Error(`HTTP error! status: ${res.status}`)
+        let err = await res.json().catch(() => ({}))
+        throw new Error(err.message || `error: ${res.status}`)
     }
 
     let result = await res.json()
     console.log('Form submitted successfully:', result)
+    return 
   } catch (error) {
     console.error('Error submitting form:', error)
   }

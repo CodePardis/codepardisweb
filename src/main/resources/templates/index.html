@@ -20,7 +20,7 @@
       type="text/css"
     />
 
-    <link rel="stylesheet" href="../../resources/static/css/style.css" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
 
     <link rel="icon" type="image/png" href="header-logo.png" />
   </head>
@@ -1811,7 +1811,7 @@
       </div>
     </footer>
 
-    <script src="../static/js/scripts.js"></script>
-    <script src="../static/js/form.js"></script>
+    <script th:src="@{/js/scripts.js}"></script>
+    <script th:src="@{/js/form.js}"></script>
   </body>
 </html>

@@ -22,8 +22,7 @@
 
     <link rel="stylesheet" th:href="@{/css/style.css}" />
 
-    <link rel="icon" type="image/png" href="../static/images/header-logo.png" />
-  </head>
+<link rel="icon" type="image/png" th:href="@{/images/header-logo.png}" />  </head>
   <body>
     <!-- Particle Canvas -->
     <canvas id="particles" aria-hidden="true"></canvas>
@@ -113,7 +112,7 @@
             </div>
             <div class="stat-divider"></div>
             <div class="stat">
-              <span class="stat-number" data-target="5">۰</span
+              <span class="stat-number" data-target="60">۰</span
               ><span class="stat-suffix">٪</span>
               <span class="stat-label">رضایت مشتریان</span>
             </div>
@@ -295,30 +294,6 @@
 برای پروژه‌هایی که به امکانات و ساختار اختصاصی نیاز دارند، طراحی و توسعه از پایه انجام می‌شود.
             </p>
             <a href="#contact" class="service-link"> شروع کنید ←</a>
-          </article>
-          <article class="service-card reveal" style="--delay: 2">
-            <div class="service-icon">
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <path
-                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"
-                />
-                <path
-                  d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"
-                />
-              </svg>
-            </div>
-            <h3> ۳.  بهینه‌سازی برای موتورهای جستجو</h3>
-            <p>
-ساختار سایت، محتوا و بخش‌های فنی را برای دیده‌شدن بهتر در موتورهای جستجو بهینه می‌کنیم.
-            </p>
-            <a href="#contact" class="service-link">شروع کنید ←</a>
           </article>
           <article class="service-card reveal" style="--delay: 3">
             <div class="service-icon">
@@ -550,6 +525,7 @@
                 <span class="tag">java</span>
                 <span class="tag">spring boot</span>
                 <span class="tag">javascript</span>
+                <span class="tag">postgresql</span>
               </div>
               <h3>دکترموبایل </h3>
               <p>
@@ -557,93 +533,8 @@
               </p>
             </div>
           </article>
-          <article class="portfolio-card reveal" style="--delay: 1">
-            <div class="portfolio-preview">
-
-    <img
-        th:src="@{/images/projects/luxury-market.jpg}"
-        alt="پیش‌نمایش پروژه بازار لوکس"
-        class="portfolio-image"
-    />
-
-    <div class="portfolio-overlay">
-        <a href="#" class="btn btn-sm btn-primary">
-            مشاهده  
-        </a>
-    </div>
-
-</div>
-            <div class="portfolio-info">
-              <div class="portfolio-tags">
-                <span class="tag">SaaS</span>
-                <span class="tag">Next.js</span>
-                <span class="tag">PostgreSQL</span>
-              </div>
-              <h3>داشبورد تحلیل‌پرو</h3>
-              <p>
-                پلتفرم تحلیلی بلادرنگ با پردازش بیش از ۱۰ میلیون رویداد روزانه و
-                تجسم داده‌های زیبا.
-              </p>
-            </div>
-          </article>
-          <article class="portfolio-card reveal" style="--delay: 2">
-            <div class="portfolio-preview">
-
-    <img
-        th:src="@{/images/projects/luxury-market.jpg}"
-        alt="پیش‌نمایش پروژه بازار لوکس"
-        class="portfolio-image"
-    />
-
-    <div class="portfolio-overlay">
-        <a href="#" class="btn btn-sm btn-primary">
-            مشاهده  
-        </a>
-    </div>
-
-</div>
-            <div class="portfolio-info">
-              <div class="portfolio-tags">
-                <span class="tag">املاک</span>
-                <span class="tag">Vue.js</span>
-                <span class="tag">Maps API</span>
-              </div>
-              <h3>پلتفرم نست‌فایندر</h3>
-              <p>
-                پلتفرم جستجوی ملک مدرن با تور مجازی، ماشین‌حساب وام و تطبیق با
-                مشاور.
-              </p>
-            </div>
-          </article>
-          <article class="portfolio-card reveal" style="--delay: 3">
-            <div class="portfolio-preview">
-
-    <img
-        th:src="@{/images/projects/luxury-market.jpg}"
-        alt="پیش‌نمایش پروژه بازار لوکس"
-        class="portfolio-image"
-    />
-
-    <div class="portfolio-overlay">
-        <a href="#" class="btn btn-sm btn-primary">
-            مشاهده  
-        </a>
-    </div>
-
-</div>
-            <div class="portfolio-info">
-              <div class="portfolio-tags">
-                <span class="tag">سلامت</span>
-                <span class="tag">React</span>
-                <span class="tag">HIPAA</span>
-              </div>
-              <h3>مدکانکت تله‌هلث</h3>
-              <p>
-                پلتفرم پزشکی از راه دور سازگار با HIPAA که بیماران و پزشکان را
-                از طریق مشاوره ویدیویی امن متصل می‌کند.
-              </p>
-            </div>
-          </article>
+      
+    
         </div>
       </div>
     </section>
@@ -776,7 +667,7 @@
                 />
               </svg>
             </div>
-            <span>wordpress</span>
+            <span>Spring boot</span>
           </div>
         </div>
       </div>
@@ -1299,28 +1190,6 @@
         </div>
         <div class="contact-grid">
           <div class="contact-info reveal-right">
-            <div class="contact-card">
-              <div class="contact-card-icon">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <path
-                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-                  />
-                  <path d="M22 6l-10 7L2 6" />
-                </svg>
-              </div>
-              <div>
-                <h4>ایمیل</h4>
-                <p>info@codepardis.ir<br />support@codepardis.com</p>
-              </div>
-            </div>
-            
             
           </div>
           <form class="contact-form reveal-left" id="contactForm" novalidate>
@@ -1359,13 +1228,12 @@
                 />
               </div>
               <div class="form-group">
-                <label for="budget">محدوده بودجه</label>
+                <label for="budget">پلن</label>
                 <select id="budget" name="budget">
                   <option value="" disabled selected>انتخاب بودجه</option>
-                  <option>۲,۵۰۰ – ۵,۰۰۰ دلار</option>
-                  <option>۵,۰۰۰ – ۱۵,۰۰۰ دلار</option>
-                  <option>۱۵,۰۰۰ – ۵۰,۰۰۰ دلار</option>
-                  <option>بالای ۵۰,۰۰۰ دلار</option>
+                  <option>پایه</option>
+                  <option>حرفه ای</option>
+                  <option>سازمانی</option>
                 </select>
               </div>
             </div>
@@ -1373,11 +1241,8 @@
               <label for="service">خدمت مورد نظر</label>
               <select id="service" name="service">
                 <option value="" disabled selected>خدمت را انتخاب کنید</option>
-                <option>طراحی وب‌سایت</option>
-                <option>وب‌اپلیکیشن</option>
-                <option>طراحی UI/UX</option>
-                <option>فروشگاه آنلاین</option>
-                <option>بهینه‌سازی SEO</option>
+                <option>طراحی وبسایت وردپرس</option>
+                <option>طراحی وبسایت اختصاصی و کدنویسی شده</option>
                 <option>نگهداری و پشتیبانی</option>
                 <option>سایر</option>
               </select>
@@ -1415,7 +1280,6 @@
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a href="#" class="logo" aria-label="خانه کد پردیس">
              <img
     th:src="@{/images/footer-logo.png}"
     alt="لوگوی کد پردیس"

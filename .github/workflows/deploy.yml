@@ -1,4 +1,4 @@
-name: Test Server SSH
+name: Check SSH Secret
 
 on:
   push:
@@ -10,22 +10,32 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Configure SSH
+      - name: Check SSH key
         env:
           SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
         run: |
           mkdir -p "$HOME/.ssh"
+
           printf '%s\n' "$SSH_KEY" > "$HOME/.ssh/id_ed25519"
+
           chmod 600 "$HOME/.ssh/id_ed25519"
 
-          ssh-keygen -y -f "$HOME/.ssh/id_ed25519" > /dev/null
+          echo "Line count:"
+          wc -l "$HOME/.ssh/id_ed25519"
 
-          ssh-keyscan -H "${{ secrets.SERVER_HOST }}" >> "$HOME/.ssh/known_hosts"
+          echo "First line:"
+          head -n 1 "$HOME/.ssh/id_ed25519"
 
-      - name: Test SSH
-        run: |
-          ssh \
-            -i "$HOME/.ssh/id_ed25519" \
-            -o IdentitiesOnly=yes \
-            "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}" \
-            "whoami"
+          echo "Last line:"
+          tail -n 1 "$HOME/.ssh/id_ed25519"
+
+          echo "Parsing key..."
+
+          ssh-keygen -y \
+            -f "$HOME/.ssh/id_ed25519" \
+            > "$HOME/.ssh/public_key"
+
+          echo "Key parsed successfully."
+
+          echo "Fingerprint:"
+          ssh-keygen -lf "$HOME/.ssh/public_key"

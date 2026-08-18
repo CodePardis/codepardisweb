@@ -1,4 +1,4 @@
-name: Deploy CodePardis
+name: Test Server SSH
 
 on:
   push:
@@ -6,16 +6,16 @@ on:
       - main
 
 jobs:
-  deploy:
+  test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Setup SSH
+      - name: Configure SSH
         env:
-          SSH_PRIVATE_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
         run: |
           mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
 
           ssh-keygen -y -f ~/.ssh/id_ed25519 > /dev/null
@@ -24,14 +24,8 @@ jobs:
 
       - name: Test SSH
         run: |
-          ssh -i ~/.ssh/id_ed25519 \
+          ssh \
+            -i ~/.ssh/id_ed25519 \
             -o IdentitiesOnly=yes \
             "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}" \
             "whoami"
-
-      - name: Deploy
-        run: |
-          ssh -i ~/.ssh/id_ed25519 \
-            -o IdentitiesOnly=yes \
-            "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}" \
-            "cd ~/codepardisweb && git pull && docker build -t codepardis-backend-frontend:1.0 . && docker compose up -d"

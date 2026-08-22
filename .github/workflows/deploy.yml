@@ -20,15 +20,6 @@ jobs:
 
           chmod 600 "$HOME/.ssh/id_ed25519"
 
-          echo "Line count:"
-          wc -l "$HOME/.ssh/id_ed25519"
-
-          echo "First line:"
-          head -n 1 "$HOME/.ssh/id_ed25519"
-
-          echo "Last line:"
-          tail -n 1 "$HOME/.ssh/id_ed25519"
-
           echo "Parsing key..."
 
           ssh-keygen -y \

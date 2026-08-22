@@ -14,11 +14,16 @@ jobs:
         env:
           SSH_KEY_B64: ${{ secrets.SERVER_SSH_KEY_B64 }}
         run: |
+          set -e
+
           mkdir -p "$HOME/.ssh"
 
-          printf '%s' "$SSH_KEY_B64" | base64 -d > "$HOME/.ssh/id_ed25519"
+          printf '%s' "$SSH_KEY_B64" | base64 --decode > "$HOME/.ssh/id_ed25519"
 
           chmod 600 "$HOME/.ssh/id_ed25519"
+
+          echo "Key size:"
+          wc -c "$HOME/.ssh/id_ed25519"
 
           echo "Parsing key..."
 
@@ -28,5 +33,4 @@ jobs:
 
           echo "Key parsed successfully."
 
-          echo "Fingerprint:"
           ssh-keygen -lf "$HOME/.ssh/public_key"

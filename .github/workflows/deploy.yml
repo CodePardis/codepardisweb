@@ -14,12 +14,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
-      # 1. دریافت سورس
       - name: Checkout
         uses: actions/checkout@v4
 
-      # 2. ورود به GitHub Container Registry
       - name: Login to GHCR
         uses: docker/login-action@v3
         with:
@@ -27,54 +24,31 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # 3. Build و Push Image
-      - name: Build and Push Docker Image
+      - name: Build and Push
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: |
-            ghcr.io/${{ github.repository_owner }}/codepardis-backend:${{ github.sha }}
-            ghcr.io/${{ github.repository_owner }}/codepardis-backend:latest
+          tags: ghcr.io/codepardis/codepardis-backend:latest
 
-      # 4. اتصال به سرور
-      - name: Deploy to Server
+      - name: Deploy
         env:
-          SSH_KEY_B64: ${{ secrets.SERVER_SSH_KEY_B64 }}
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
           SERVER_HOST: ${{ secrets.SERVER_HOST }}
           SERVER_USER: ${{ secrets.SERVER_USER }}
         run: |
-          set -e
+          mkdir -p ~/.ssh
 
-          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
 
-          printf '%s' "$SSH_KEY_B64" | base64 --decode > "$HOME/.ssh/id_ed25519"
-          chmod 600 "$HOME/.ssh/id_ed25519"
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts
 
-          ssh-keyscan -H "$SERVER_HOST" >> "$HOME/.ssh/known_hosts"
-
-          ssh "$SERVER_USER@$SERVER_HOST" << EOF
-
-            set -e
-
+          ssh "$SERVER_USER@$SERVER_HOST" << 'EOF'
             cd /home/deploy/codepardis
 
-            echo "Pulling new backend image..."
-
-            export IMAGE_TAG=${{ github.sha }}
-
             docker compose pull backend
-
-            echo "Starting new backend..."
-
             docker compose up -d backend
 
-            echo "Removing unused images..."
-
             docker image prune -f
-
-            echo "Current containers:"
-
-            docker compose ps
-
           EOF

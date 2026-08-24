@@ -19,7 +19,8 @@ public class SecurityConfig {
                                 "/images/**",
                                 "/fonts/**",
                                 "/error/**",
-                                "/pages/**"
+                                "/pages/**",
+                                "/demos/**"
                         ).permitAll()
                         .anyRequest().permitAll()
                 );

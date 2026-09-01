@@ -11,6 +11,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/",
@@ -19,10 +20,13 @@ public class SecurityConfig {
                                 "/images/**",
                                 "/fonts/**",
                                 "/error/**",
-                                "/pages/**"
+                                "/pages/**",
+                                "/api/**"
                         ).permitAll()
                         .anyRequest().permitAll()
                 );
+
+
 
         return http.build();
     }

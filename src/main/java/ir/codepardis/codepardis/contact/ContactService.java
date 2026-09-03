@@ -1,6 +1,5 @@
 package ir.codepardis.codepardis.contact;
 
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -12,10 +11,12 @@ public class ContactService {
     }
 
     public void save(ContactRequestDTO request){
+        var phoneNumber = normalizePhoneNumber(request.phoneNumber());
+
         var contact = ContactRequestsEntity.builder()
                 .fullName(request.fullName())
                 .email(request.email())
-                .phoneNumber(request.phoneNumber())
+                .phoneNumber(phoneNumber)
                 .plan(request.plan())
                 .service(request.service())
                 .description(request.description())
@@ -23,6 +24,23 @@ public class ContactService {
 
         contactRequestsRepository.save(contact);
         System.out.println("its saved");
+    }
+
+    public String normalizePhoneNumber(String phone) {
+
+        if (phone.startsWith("+98")) {
+            return phone;
+        }
+
+        if (phone.startsWith("09")) {
+            return "+98" + phone.substring(1);
+        }
+
+        if (phone.startsWith("9")) {
+            return "+98" + phone;
+        }
+
+        return phone;
     }
 }
 

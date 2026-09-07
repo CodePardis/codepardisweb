@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>پیشخوان | کدپردیس</title>
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet"
+          th:href="@{/css/admin/admin-sidebar.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin/dashboard.css}">
+
+</head>
+
+
+<body>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<div th:replace="~{fragments/admin-sidebar :: admin-sidebar}"></div>
+
+
+<!-- =========================
+     MAIN AREA
+========================= -->
+
+<cp-main>
+
+    <!-- Dashboard Header -->
+
+    <header class="dashboard-header">
+
+        <div>
+
+            <h1 class="dashboard-title">
+                پیشخوان
+            </h1>
+
+            <p class="dashboard-description">
+                خلاصه‌ای از وضعیت کدپردیس و فعالیت‌های اخیر
+            </p>
+
+        </div>
+
+
+        <div class="dashboard-date">
+
+            <span>
+                آخرین بروزرسانی
+            </span>
+
+            <strong>
+                امروز، ۱۴:۳۲
+            </strong>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         STATISTICS
+    ========================== -->
+
+    <section class="stats-grid">
+
+
+        <!-- Requests -->
+
+        <article class="stat-card">
+
+            <div class="stat-card-top">
+
+                <div class="stat-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/>
+
+                        <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>
+
+                    </svg>
+
+                </div>
+
+                <span class="stat-label">
+                    درخواست‌های پروژه
+                </span>
+
+            </div>
+
+
+            <div class="stat-value">
+                0
+            </div>
+
+
+            <div class="stat-footer positive">
+
+                <span>
+                    ↑ 0٪
+                </span>
+
+                <small>
+                    نسبت به ماه قبل
+                </small>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- New Requests -->
+
+        <article class="stat-card stat-card-accent">
+
+            <div class="stat-card-top">
+
+                <div class="stat-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="M4 5h16v14H4z"/>
+
+                        <path d="m4 6 8 6 8-6"/>
+
+                    </svg>
+
+                </div>
+
+                <span class="stat-label">
+                    درخواست‌های جدید
+                </span>
+
+            </div>
+
+
+            <div class="stat-value">
+                0
+            </div>
+
+
+            <div class="stat-footer warning">
+
+                <span>
+                    0 خوانده نشده
+                </span>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- Active Projects -->
+
+        <article class="stat-card">
+
+            <div class="stat-card-top">
+
+                <div class="stat-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <rect x="3"
+                              y="4"
+                              width="18"
+                              height="16"
+                              rx="2"/>
+
+                        <path d="M8 8h8"/>
+
+                        <path d="M8 12h5"/>
+
+                        <path d="M8 16h3"/>
+
+                    </svg>
+
+                </div>
+
+                <span class="stat-label">
+                    پروژه‌های فعال
+                </span>
+
+            </div>
+
+
+            <div class="stat-value">
+                0
+            </div>
+
+
+            <div class="stat-footer">
+
+                <small>
+                    در حال توسعه
+                </small>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- Completed Projects -->
+
+        <article class="stat-card">
+
+            <div class="stat-card-top">
+
+                <div class="stat-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="m5 12 4 4L19 6"/>
+
+                    </svg>
+
+                </div>
+
+                <span class="stat-label">
+                    پروژه‌های تکمیل‌شده
+                </span>
+
+            </div>
+
+
+            <div class="stat-value">
+                0
+            </div>
+
+
+            <div class="stat-footer positive">
+
+                <span>
+                    ↑ 0
+                </span>
+
+                <small>
+                    این ماه
+                </small>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- Site Views -->
+
+        <article class="stat-card stat-card-wide">
+
+            <div class="views-header">
+
+                <div class="stat-icon">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
+
+                        <circle cx="12"
+                                cy="12"
+                                r="2.5"/>
+
+                    </svg>
+
+                </div>
+
+                <span class="stat-label">
+                    بازدید سایت
+                </span>
+
+            </div>
+
+
+            <div class="views-info">
+
+                <div class="views-number">
+
+                    <strong>
+                        0
+                    </strong>
+
+                    <span class="views-growth">
+                        +0
+                    </span>
+
+                </div>
+
+
+                <span class="views-description">
+                    بازدید در 0 روز گذشته
+                </span>
+
+            </div>
+
+
+            <div class="mini-chart"
+                 aria-hidden="true">
+
+                <span style="height:35%"></span>
+                <span style="height:48%"></span>
+                <span style="height:42%"></span>
+                <span style="height:65%"></span>
+                <span style="height:54%"></span>
+                <span style="height:73%"></span>
+                <span style="height:68%"></span>
+                <span style="height:88%"></span>
+                <span style="height:76%"></span>
+                <span style="height:95%"></span>
+
+            </div>
+
+        </article>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         DASHBOARD CONTENT
+    ========================== -->
+
+    <section class="dashboard-grid">
+
+
+        <!-- Latest Requests -->
+
+        <article class="dashboard-card requests-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <span class="card-eyebrow">
+                        PROJECTS
+                    </span>
+
+                    <h2>
+                        آخرین درخواست‌ها
+                    </h2>
+
+                </div>
+
+
+                <a href="#"
+                   class="card-link">
+
+                    مشاهده همه
+
+                </a>
+
+            </div>
+
+
+            <div class="request-list">
+
+
+                <div class="request-item">
+
+                    <div class="request-info">
+
+                        <strong>
+                            تست
+                        </strong>
+
+                        <span>
+                            0 ساعت پیش
+                        </span>
+
+                    </div>
+
+
+                    <span class="request-status waiting">
+                        در انتظار
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </article>
+
+
+
+        <!-- Project Overview -->
+
+        <article class="dashboard-card project-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <span class="card-eyebrow">
+                        OVERVIEW
+                    </span>
+
+                    <h2>
+                        وضعیت پروژه‌ها
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="project-overview">
+
+
+                <div class="project-ring">
+
+                    <div class="ring-center">
+
+                        <strong>
+                            0
+                        </strong>
+
+                        <span>
+                            فعال
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="project-legend">
+
+
+                    <div>
+
+                        <span class="legend-dot active"></span>
+
+                        <span>
+                            در حال توسعه
+                        </span>
+
+                        <strong>
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="legend-dot review"></span>
+
+                        <span>
+                            در بررسی
+                        </span>
+
+                        <strong>
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="legend-dot waiting"></span>
+
+                        <span>
+                            در انتظار
+                        </span>
+
+                        <strong>
+                            0
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- Development -->
+
+        <article class="dashboard-card development-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <span class="card-eyebrow">
+                        DEVELOPMENT
+                    </span>
+
+                    <h2>
+                        توسعه اخیر
+                    </h2>
+
+                </div>
+
+
+                <a href="#"
+                   class="card-link">
+
+                    مشاهده همه
+
+                </a>
+
+            </div>
+
+
+            <div class="activity-list">
+
+
+                <div class="activity-item">
+
+                    <div class="activity-line"></div>
+
+
+                    <div class="activity-icon">
+                        &lt;/&gt;
+                    </div>
+
+
+                    <div class="activity-info">
+
+                        <strong>
+                            تست
+                        </strong>
+
+                    </div>
+
+
+                    <time>
+                        0 ساعت پیش
+                    </time>
+
+                </div>
+
+
+            </div>
+
+        </article>
+
+
+    </section>
+
+</cp-main>
+
+
+</body>
+
+</html>

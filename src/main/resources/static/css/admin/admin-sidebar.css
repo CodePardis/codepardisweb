@@ -1,0 +1,1387 @@
+/* =========================================================
+   CODEPARDIS ADMIN SIDEBAR
+   PART 1 / 3
+   ========================================================= */
+
+
+/* =========================================================
+   VARIABLES
+   ========================================================= */
+
+:root {
+
+    --cp-color-bg:
+        #1A1A1D;
+
+    --cp-color-surface:
+        #202023;
+
+    --cp-color-surface-2:
+        #27272B;
+
+    --cp-color-purple-dark:
+        #3B1C32;
+
+    --cp-color-primary:
+        #6A1E55;
+
+    --cp-color-accent:
+        #A64D79;
+
+    --cp-color-accent-soft:
+        rgba(166, 77, 121, 0.12);
+
+    --cp-color-primary-soft:
+        rgba(106, 30, 85, 0.18);
+
+    --cp-color-white:
+        #FFFFFF;
+
+    --cp-color-text:
+        #E9E7EA;
+
+    --cp-color-text-muted:
+        #929097;
+
+    --cp-color-border:
+        rgba(255, 255, 255, 0.055);
+
+    --cp-color-border-hover:
+        rgba(166, 77, 121, 0.28);
+
+    --cp-sidebar-width:
+        270px;
+
+    --cp-sidebar-padding:
+        16px;
+
+    --cp-radius:
+        13px;
+
+    --cp-transition:
+        180ms ease;
+
+}
+
+
+/* =========================================================
+   ADMIN LAYOUT
+   ========================================================= */
+
+cp-admin-layout {
+
+    display: block;
+
+    min-height: 100vh;
+
+    width: 100%;
+
+    background:
+        var(--cp-color-bg);
+
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+cp-sidebar {
+
+    position: fixed;
+
+    top: 0;
+    right: 0;
+
+    z-index: 1000;
+
+    width: var(--cp-sidebar-width);
+
+    height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            #1A1A1D 0%,
+            #1B191C 55%,
+            #1A181B 100%
+        );
+
+    border-left:
+        1px solid var(--cp-color-border);
+
+    box-shadow:
+        -12px 0 40px rgba(0, 0, 0, 0.08);
+
+}
+
+
+/* =========================================================
+   SIDEBAR HEADER
+   ========================================================= */
+
+cp-sidebar-header {
+
+    flex-shrink: 0;
+
+    min-height: 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding:
+        10px
+        var(--cp-sidebar-padding);
+
+    border-bottom:
+        1px solid var(--cp-color-border);
+
+}
+
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+cp-brand {
+
+    display: flex;
+    margin: 15px 5px 0 0;
+
+    align-items: center;
+    gap: 10px;
+
+    min-width: 0;
+
+}
+
+
+cp-brand-mark {
+
+    position: relative;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--cp-color-primary),
+            var(--cp-color-accent)
+        );
+
+    box-shadow:
+        0 7px 22px
+        rgba(106, 30, 85, 0.25);
+
+}
+
+
+cp-brand-mark::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 1px;
+
+    border-radius: 11px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.12);
+
+}
+
+
+cp-brand-mark span {
+
+    position: relative;
+
+    z-index: 1;
+
+    color: var(--cp-color-white);
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+}
+
+
+cp-brand-info {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+
+}
+
+
+cp-brand-title {
+
+    color:
+        var(--cp-color-text);
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+
+}
+
+
+cp-brand-subtitle {
+
+    color:
+        var(--cp-color-text-muted);
+
+    font-size: 11px;
+
+    white-space: nowrap;
+
+}
+
+
+/* =========================================================
+   CLOSE BUTTON
+   ========================================================= */
+
+cp-sidebar-close {
+
+    display: none;
+
+    width: 34px;
+    height: 34px;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    color:
+        var(--cp-color-text-muted);
+
+    cursor: pointer;
+
+    transition:
+        background var(--cp-transition),
+        color var(--cp-transition);
+
+}
+
+
+cp-sidebar-close:hover {
+
+    color:
+        var(--cp-color-text);
+
+    background:
+        rgba(255, 255, 255, 0.055);
+
+}
+
+
+cp-sidebar-close svg {
+
+    width: 17px;
+    height: 17px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+cp-navigation {
+
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    padding:
+        14px 10px 16px;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(166, 77, 121, 0.35)
+        transparent;
+
+}
+
+
+cp-navigation::-webkit-scrollbar {
+
+    width: 4px;
+
+}
+
+
+cp-navigation::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+
+cp-navigation::-webkit-scrollbar-thumb {
+
+    background:
+        rgba(166, 77, 121, 0.35);
+
+    border-radius: 20px;
+
+}
+
+
+/* =========================================================
+   NAV SECTION
+   ========================================================= */
+
+cp-nav-section {
+
+    display: block;
+
+    margin-bottom: 17px;
+
+}
+
+
+cp-nav-section:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+cp-nav-label {
+
+    display: block;
+
+    padding:
+        0 11px 7px;
+
+    color:
+        #68666C;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.2px;
+
+}
+
+
+/* =========================================================
+   NAV ITEM
+   ========================================================= */
+
+cp-nav-item {
+
+    display: block;
+
+    margin-bottom: 3px;
+
+}
+
+
+cp-nav-item a {
+
+    position: relative;
+
+    min-height: 43px;
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding:
+        0 11px;
+
+    border-radius:
+        var(--cp-radius);
+
+    color:
+        var(--cp-color-text-muted);
+
+    text-decoration: none;
+
+    transition:
+        background var(--cp-transition),
+        color var(--cp-transition),
+        transform var(--cp-transition);
+
+}
+
+
+cp-nav-item a:hover {
+
+    color:
+        var(--cp-color-text);
+
+    background:
+        rgba(255, 255, 255, 0.045);
+
+}
+
+
+cp-nav-item a:active {
+
+    transform:
+        scale(0.985);
+
+}
+
+
+/* =========================================================
+   ACTIVE ITEM
+   ========================================================= */
+
+cp-nav-item.cp-active a {
+
+    color:
+        var(--cp-color-white);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(106, 30, 85, 0.26),
+            rgba(166, 77, 121, 0.10)
+        );
+
+    box-shadow:
+        inset 0 0 0 1px
+        rgba(166, 77, 121, 0.08);
+
+}
+
+
+cp-nav-item.cp-active a::before {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    top: 9px;
+
+    width: 3px;
+
+    height: 25px;
+
+    border-radius:
+        5px 0 0 5px;
+
+    background:
+        var(--cp-color-accent);
+
+    box-shadow:
+        0 0 12px
+        rgba(166, 77, 121, 0.45);
+
+}
+
+
+/* =========================================================
+   NAV ICON
+   ========================================================= */
+
+cp-nav-icon {
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: currentColor;
+
+}
+
+
+cp-nav-icon svg {
+
+    width: 18px;
+    height: 18px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.65;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+
+cp-nav-item.cp-active cp-nav-icon {
+
+    color:
+        var(--cp-color-accent);
+
+}
+
+
+/* =========================================================
+   NAV TEXT
+   ========================================================= */
+
+cp-nav-text {
+
+    min-width: 0;
+
+    flex: 1;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    font-size: 12.5px;
+
+    font-weight: 500;
+
+}
+
+
+/* =========================================================
+   BADGE
+   ========================================================= */
+
+cp-nav-badge {
+
+    min-width: 21px;
+    height: 21px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 6px;
+
+    border-radius: 7px;
+
+    background:
+        var(--cp-color-primary);
+
+    color:
+        var(--cp-color-white);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+/* =========================================================
+   CODEPARDIS ADMIN SIDEBAR
+   PART 2 / 3
+   ========================================================= */
+
+
+/* =========================================================
+   SIDEBAR FOOTER
+   ========================================================= */
+
+cp-sidebar-footer {
+
+    flex-shrink: 0;
+
+    padding:
+        10px 10px 14px;
+
+    border-top:
+        1px solid var(--cp-color-border);
+
+    background:
+        rgba(0, 0, 0, 0.07);
+
+}
+
+
+/* =========================================================
+   ADMIN PROFILE
+   ========================================================= */
+
+cp-admin-profile {
+
+    min-height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding:
+        7px 8px;
+
+    margin-bottom: 5px;
+
+    border-radius:
+        11px;
+
+    background:
+        rgba(255, 255, 255, 0.025);
+
+}
+
+
+cp-admin-avatar {
+
+    width: 37px;
+    height: 37px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--cp-color-primary),
+            var(--cp-color-accent)
+        );
+
+    color:
+        var(--cp-color-white);
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+}
+
+
+cp-admin-info {
+
+    min-width: 0;
+
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+}
+
+
+cp-admin-name {
+
+    overflow: hidden;
+
+    color:
+        var(--cp-color-text);
+
+    font-size: 11.5px;
+
+    font-weight: 700;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+}
+
+
+cp-admin-role {
+
+    color:
+        var(--cp-color-text-muted);
+
+    font-size: 9.5px;
+
+}
+
+
+/* =========================================================
+   PROFILE MENU
+   ========================================================= */
+
+cp-profile-menu {
+
+    flex-shrink: 0;
+
+}
+
+
+cp-profile-menu button {
+
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    color:
+        var(--cp-color-text-muted);
+
+    cursor: pointer;
+
+    transition:
+        background var(--cp-transition),
+        color var(--cp-transition);
+
+}
+
+
+cp-profile-menu button:hover {
+
+    color:
+        var(--cp-color-text);
+
+    background:
+        rgba(255, 255, 255, 0.05);
+
+}
+
+
+cp-profile-menu svg {
+
+    width: 16px;
+    height: 16px;
+
+    fill: currentColor;
+
+}
+
+
+/* =========================================================
+   SETTINGS
+   ========================================================= */
+
+cp-sidebar-setting {
+
+    display: block;
+
+}
+
+
+cp-sidebar-setting a {
+
+    min-height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding:
+        0 11px;
+
+    border-radius:
+        var(--cp-radius);
+
+    color:
+        var(--cp-color-text-muted);
+
+    text-decoration: none;
+
+    transition:
+        background var(--cp-transition),
+        color var(--cp-transition);
+
+}
+
+
+cp-sidebar-setting a:hover {
+
+    color:
+        var(--cp-color-text);
+
+    background:
+        rgba(255, 255, 255, 0.045);
+
+}
+
+
+cp-sidebar-setting cp-nav-icon {
+
+    width: 20px;
+    height: 20px;
+
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+cp-main {
+
+    display: block;
+
+    min-height: 100vh;
+
+    margin-right:
+        var(--cp-sidebar-width);
+
+    padding:
+        30px;
+
+    background:
+        var(--cp-color-bg);
+
+}
+
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+
+cp-topbar {
+
+    min-height: 62px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+
+cp-page-heading {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+
+cp-page-title {
+
+    display: block;
+
+    color:
+        var(--cp-color-text);
+
+    font-size: 21px;
+
+    font-weight: 800;
+
+}
+
+
+cp-page-description {
+
+    display: block;
+
+    color:
+        var(--cp-color-text-muted);
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================================
+   MOBILE MENU
+   ========================================================= */
+
+cp-mobile-menu {
+
+    display: none;
+
+}
+
+
+cp-mobile-menu button {
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid var(--cp-color-border);
+
+    border-radius: 11px;
+
+    background:
+        var(--cp-color-surface);
+
+    color:
+        var(--cp-color-text);
+
+    cursor: pointer;
+
+}
+
+
+cp-mobile-menu svg {
+
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+
+}
+
+
+/* =========================================================
+   OVERLAY
+   ========================================================= */
+
+cp-sidebar-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 999;
+
+    display: none;
+
+    background:
+        rgba(0, 0, 0, 0.58);
+
+    backdrop-filter:
+        blur(3px);
+
+    opacity: 0;
+
+    transition:
+        opacity var(--cp-transition);
+
+}
+
+
+cp-sidebar-overlay.cp-overlay-visible {
+
+    opacity: 1;
+
+}
+
+
+.cp-menu-lock {
+
+    overflow: hidden;
+
+}
+
+
+/* =========================================================
+   OPTIONAL CONTENT CARD
+   فقط برای اینکه صفحه خالی نباشد
+   ========================================================= */
+
+cp-demo-card {
+
+    display: block;
+
+    padding: 25px;
+
+    border:
+        1px solid var(--cp-color-border);
+
+    border-radius: 16px;
+
+    background:
+        var(--cp-color-surface);
+
+}
+
+
+cp-demo-card-title {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color:
+        var(--cp-color-text);
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+}
+
+
+cp-demo-card-text {
+
+    display: block;
+
+    color:
+        var(--cp-color-text-muted);
+
+    font-size: 12px;
+
+}
+/* =========================================================
+   CODEPARDIS ADMIN SIDEBAR
+   PART 3 / 3
+   ========================================================= */
+
+
+/* =========================================================
+   LARGE DESKTOP
+   ========================================================= */
+
+@media (min-width: 1400px) {
+
+    cp-sidebar {
+
+        width: 285px;
+
+    }
+
+    cp-main {
+
+        margin-right: 285px;
+
+    }
+
+}
+
+
+/* =========================================================
+   TABLET / SMALL DESKTOP
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    :root {
+
+        --cp-sidebar-width:
+            245px;
+
+    }
+
+    cp-nav-text {
+
+        font-size: 12px;
+
+    }
+
+    cp-main {
+
+        padding: 24px;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    /* -----------------------------------------
+       Sidebar
+    ----------------------------------------- */
+
+    cp-sidebar {
+
+        width:
+            min(290px, 86vw);
+
+        transform:
+            translateX(105%);
+
+        transition:
+            transform 240ms ease;
+
+        box-shadow:
+            -20px 0 60px
+            rgba(0, 0, 0, 0.28);
+
+    }
+
+
+    cp-sidebar.cp-sidebar-open {
+
+        transform:
+            translateX(0);
+
+    }
+
+
+    /* -----------------------------------------
+       Header
+    ----------------------------------------- */
+
+    cp-sidebar-header {
+
+        min-height: 70px;
+
+    }
+
+
+    cp-sidebar-close {
+
+        display: flex;
+
+    }
+
+
+    /* -----------------------------------------
+       Overlay
+    ----------------------------------------- */
+
+    cp-sidebar-overlay {
+
+        display: block;
+
+        pointer-events: none;
+
+    }
+
+
+    cp-sidebar-overlay.cp-overlay-visible {
+
+        pointer-events: auto;
+
+    }
+
+
+    /* -----------------------------------------
+       Main
+    ----------------------------------------- */
+
+    cp-main {
+
+        margin-right: 0;
+
+        padding:
+            18px;
+
+    }
+
+
+    /* -----------------------------------------
+       Mobile menu
+    ----------------------------------------- */
+
+    cp-mobile-menu {
+
+        display: block;
+
+        flex-shrink: 0;
+
+    }
+
+
+    cp-topbar {
+
+        min-height: 52px;
+
+        margin-bottom: 20px;
+
+    }
+
+
+    cp-page-title {
+
+        font-size: 18px;
+
+    }
+
+
+    cp-page-description {
+
+        font-size: 10px;
+
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+    cp-main {
+
+        padding:
+            14px;
+
+    }
+
+
+    cp-page-title {
+
+        font-size: 17px;
+
+    }
+
+
+    cp-sidebar {
+
+        width:
+            88vw;
+
+    }
+
+
+    cp-brand-mark {
+
+        width: 39px;
+        height: 39px;
+
+    }
+
+
+    cp-brand-title {
+
+        font-size: 14px;
+
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    cp-sidebar,
+    cp-sidebar-overlay,
+    cp-nav-item a,
+    cp-sidebar-setting a,
+    cp-profile-menu button {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* =========================================================
+   FOCUS ACCESSIBILITY
+   ========================================================= */
+
+cp-nav-item a:focus-visible,
+cp-sidebar-setting a:focus-visible,
+cp-mobile-menu button:focus-visible,
+cp-sidebar-close:focus-visible,
+cp-profile-menu button:focus-visible {
+
+    outline:
+        2px solid var(--cp-color-accent);
+
+    outline-offset:
+        2px;
+
+}
+
+
+/* =========================================================
+   SELECTION
+   ========================================================= */
+
+cp-sidebar ::selection {
+
+    background:
+        var(--cp-color-primary);
+
+    color:
+        var(--cp-color-white);
+
+}
+cp-brand-mark img {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+
+    border-radius: 11px;
+}

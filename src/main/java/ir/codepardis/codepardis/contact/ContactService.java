@@ -10,7 +10,7 @@ public class ContactService {
         this.contactRequestsRepository = contactRequestsRepository;
     }
 
-    public void save(ContactRequestDTO request){
+    public void create(CreateContactRequestDTO request){
         var phoneNumber = normalizePhoneNumber(request.phoneNumber());
 
         var contact = ContactRequestsEntity.builder()
@@ -23,7 +23,6 @@ public class ContactService {
                 .build();
 
         contactRequestsRepository.save(contact);
-        System.out.println("its saved");
     }
 
     public String normalizePhoneNumber(String phone) {

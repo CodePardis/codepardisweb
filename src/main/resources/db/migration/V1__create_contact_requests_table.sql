@@ -6,7 +6,7 @@ CREATE TABLE contact_requests
     id           BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     full_name    VARCHAR(100) NOT NULL,
     email        VARCHAR(255),
-    phone_number VARCHAR(11)  NOT NULL,
+    phone_number VARCHAR(13)  NOT NULL,
     plan         plan         NOT NULL,
     service      service      NOT NULL,
     description  TEXT         NOT NULL,

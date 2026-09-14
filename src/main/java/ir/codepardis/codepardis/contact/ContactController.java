@@ -1,15 +1,14 @@
 package ir.codepardis.codepardis.contact;
 
-import ir.codepardis.codepardis.common.annotation.ContactApi;
+import ir.codepardis.codepardis.global.DTO.ApiResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
-@RestController()
-@RequestMapping("/api/users")
-@ContactApi
+@RestController
+@RequestMapping("/api/contacts")
 public class ContactController {
     private final ContactService contactService;
 
@@ -17,12 +16,12 @@ public class ContactController {
         this.contactService = contactService;
     }
 
-    @PostMapping("contactUs")
-    public  ResponseEntity<ContactResponseDTO> contact(@Valid@RequestBody ContactRequestDTO request){
-        contactService.save(request);
+    @PostMapping("createContact")
+    public  ResponseEntity<ApiResponse> createContact(@Valid@RequestBody CreateContactRequestDTO request){
+        contactService.create(request);
 
         return ResponseEntity.ok(
-                new ContactResponseDTO(
+                new ApiResponse(
                         true,
                         "درخواست شما با موفقیت ارسال شد !",
                         Map.of()

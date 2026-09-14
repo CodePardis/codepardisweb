@@ -2,7 +2,7 @@ package ir.codepardis.codepardis.contact;
 
 import jakarta.validation.constraints.*;
 
-public record ContactRequestDTO(
+public record CreateContactRequestDTO(
         @NotBlank(message = "لطفا نام و نام خانوادگی خود را ذکر کنید !")
         @Pattern(
                 regexp = "^[آ-ی\\s]+$",

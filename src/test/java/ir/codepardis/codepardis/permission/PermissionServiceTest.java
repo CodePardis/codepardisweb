@@ -69,7 +69,18 @@ public class PermissionServiceTest {
     // DELETE
     @Test
     void delete_shouldDeletePermission_whenPermissionExists_andNoRoleHasThisPermission() {
+        DeletePermissionRequestDTO request = new DeletePermissionRequestDTO(
+                "test"
+        );
 
+        when(permissionRepository.existsByResource("test"))
+                .thenReturn(true);
+        when(roleRepository.existsByPermissionsResource("test"))
+                .thenReturn(false);
+
+        permissionService.delete(request);
+
+        verify(permissionRepository, times(5)).deleteByResource("test");
     }
 }
 

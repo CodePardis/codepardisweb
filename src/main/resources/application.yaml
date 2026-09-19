@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 spring:
   application:
     name: codepardis
@@ -10,4 +11,20 @@ spring:
     show-sql: true
     properties:
       hibernate:
+=======
+spring:
+  application:
+    name: codepardis
+  datasource:
+    url: jdbc:postgresql://localhost:5432/codepardis_db
+    username: app_user
+    password: Uok9117070145#
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+>>>>>>> 4c620c0 (Commit)
         format_sql: true

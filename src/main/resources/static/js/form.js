@@ -2,39 +2,32 @@
 
 const form = document.querySelector('#contactForm')
 
-form.addEventListener('submit', async function (event) {
-  event.preventDefault()
+if (form) {
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault()
 
-  const data = {
-    fullName: form.querySelector('[name="fullName"]')?.value?.trim() || '',
-    email: form.querySelector('[name="email"]')?.value?.trim() || '',
-    phoneNumber: form.querySelector('[name="phoneNumber"]')?.value?.trim() || '',
-    plan: form.querySelector('[name="plan"]')?.value || null,
-    service: form.querySelector('[name="service"]')?.value || null,
-    description: form.querySelector('[name="description"]')?.value?.trim() || ''
-  }
+    const formData = new FormData(form)
+    const data = Object.fromEntries(formData.entries())
 
-  try {
-    const res = await fetch('/api/users/contactUs', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(data)
-    })
+    try {
+      const res = await fetch('/api/users/contactUs', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      })
 
-    const result = await res.json()
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}))
+        throw new Error(err.message || `Error: ${res.status}`)
+      }
 
-    if (!result.success) {
-      console.log('Message:', result.text)
-      console.log('Errors:', result.errors)
+      const result = await res.json()
+      console.log('Form submitted successfully:', result)
 
-      return
+    } catch (error) {
+      console.error('Error submitting form:', error)
     }
-
-    console.log('Success:', result.text)
-
-  } catch (error) {
-    console.error('Server/Network Error:', error)
-  }
-})
+  })
+}

@@ -13,43 +13,47 @@ import java.util.Map;
 public class GlobalExceptionAdvice {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ApiResponse> handleValidateExceptions(
-            MethodArgumentNotValidException ex) {
+    public ResponseEntity<ApiResponse<Void>> handleValidateExceptions(
+            MethodArgumentNotValidException ex
+    ) {
         Map<String, String> errors = new HashMap<>();
 
         ex.getBindingResult().getFieldErrors().forEach(error ->
                 errors.put(error.getField(), error.getDefaultMessage())
         );
 
-            ApiResponse response = new ApiResponse(false,"خطا اعتبار سنجی !",errors);
-
-            return ResponseEntity.badRequest().body(response);
+        return ResponseEntity
+                .badRequest()
+                .body(ApiResponse.error("خطای اعتبار سنجی !", errors));
     }
 
     @ExceptionHandler(AlreadyExistsException.class)
-    public ResponseEntity<ApiResponse> handleAlreadyExistsException(
-            AlreadyExistsException ex){
-        ApiResponse response = new ApiResponse(false,ex.getMessage(),Map.of());
+    public ResponseEntity<ApiResponse<Void>> handleAlreadyExistsException(
+            AlreadyExistsException ex
+    ){
 
-        return ResponseEntity.badRequest().body(response);
+        return ResponseEntity
+                .badRequest()
+                .body(ApiResponse.error(ex.getMessage(), Map.of()));
     }
 
     @ExceptionHandler(ResourceInUseException.class)
-    public ResponseEntity<ApiResponse> handleResourceInUseException(
+    public ResponseEntity<ApiResponse<Void>> handleResourceInUseException(
             ResourceInUseException ex
     ){
-        ApiResponse response = new ApiResponse(false,ex.getMessage(),Map.of());
 
-        return ResponseEntity.badRequest().body(response);
+        return ResponseEntity
+                .badRequest()
+                .body(ApiResponse.error(ex.getMessage(), Map.of()));
     }
 
     @ExceptionHandler(NotFoundException.class)
-    public ResponseEntity<ApiResponse> handleNotFoundException(
+    public ResponseEntity<ApiResponse<Void>> handleNotFoundException(
             NotFoundException ex
     ){
-        ApiResponse response = new ApiResponse(false,ex.getMessage(),Map.of());
-
-        return ResponseEntity.badRequest().body(response);
+        return ResponseEntity
+                .badRequest()
+                .body(ApiResponse.error(ex.getMessage(), Map.of()));
     }
 
 

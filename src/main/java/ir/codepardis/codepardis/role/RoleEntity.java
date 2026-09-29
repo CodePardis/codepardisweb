@@ -1,10 +1,9 @@
 package ir.codepardis.codepardis.role;
 
+import ir.codepardis.codepardis.user.UserEntity;
 import ir.codepardis.codepardis.permission.PermissionEntity;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -13,6 +12,8 @@ import java.util.Set;
 @NoArgsConstructor
 @Builder
 @Entity
+@Getter
+@Setter
 @Table(name = "roles")
 public class RoleEntity {
     @Id
@@ -33,5 +34,8 @@ public class RoleEntity {
     )
     @Builder.Default
     private Set<PermissionEntity> permissions = new HashSet<>();
+
+    @OneToMany(mappedBy = "role")
+    private Set<UserEntity> users = new HashSet<>();
 }
 

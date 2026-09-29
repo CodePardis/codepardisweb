@@ -5,8 +5,6 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Map;
-
 @RestController
 @RequestMapping("/api/contacts")
 public class ContactController {
@@ -17,16 +15,10 @@ public class ContactController {
     }
 
     @PostMapping("createContact")
-    public  ResponseEntity<ApiResponse> createContact(@Valid@RequestBody CreateContactRequestDTO request){
+    public  ResponseEntity<ApiResponse<Void>> createContact(@Valid@RequestBody CreateContactRequestDTO request){
         contactService.create(request);
 
-        return ResponseEntity.ok(
-                new ApiResponse(
-                        true,
-                        "درخواست شما با موفقیت ارسال شد !",
-                        Map.of()
-                )
-        );
+        return ResponseEntity.ok(ApiResponse.success("درخواست تماس با ما با موفقیت ارسال شد"));
     }
 
 }

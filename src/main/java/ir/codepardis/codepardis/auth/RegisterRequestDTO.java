@@ -1,11 +1,39 @@
-//package ir.codepardis.codepardis.auth;
-//
-//public record RegisterRequestDTO(
-//        String name,
-//        String lastName,
-//        String email,
-//        String phoneNumber,
-//        String password,
-//
-//) {}
-//
+package ir.codepardis.codepardis.auth;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+public record RegisterRequestDTO(
+        @Pattern(
+                regexp = "^[آ-ی\\s]+$",
+                message = "لطفاً فقط حروف فارسی وارد کنید!"
+        )
+        @NotBlank(message = "لطفا نام خود را وارد کنید !")
+        String firstName,
+        @Pattern(
+                regexp = "^[آ-ی\\s]+$",
+                message = "لطفاً فقط حروف فارسی وارد کنید!"
+        )
+        @NotBlank(message = "لطفا نام خانوادگی خود را وارد کنید !")
+        String lastName,
+        @Email(message = "لطفا یک ایمیل معتبر وارد کنید !")
+        @NotBlank(message = "لطفا ایمیل خود را وارد کنید !")
+        String email,
+        @Pattern(
+                regexp = "^(09|9)[0-9۰-۹]{9}$|^\\+989[0-9۰-۹]{9}$",
+                message = "فرمت شماره تلفن اشتباه است!"
+        )
+        @Size(max = 13, min = 10, message = "طول شماره تلفن نامعتبر است !")
+        @NotBlank(message = "لطفا شماره تلفن خود را وارد کنید !")
+        String phoneNumber,
+        @Pattern(
+                regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z\\d]).+$",
+                message = "رمز عبور باید حداقل شامل یک حرف بزرگ، یک حرف کوچک، یک عدد و یک کاراکتر خاص باشد!"
+        )
+        @Size(min = 8, max = 20, message = "پسوورد شما باید بین 8 تا 20 کاراکتر باشد !")
+        @NotBlank(message = "لطفا رمز عبور خود را وارد کنید !")
+        String password
+) {
+}

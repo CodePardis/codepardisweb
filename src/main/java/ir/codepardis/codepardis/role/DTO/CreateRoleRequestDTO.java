@@ -1,10 +1,10 @@
-package ir.codepardis.codepardis.role;
+package ir.codepardis.codepardis.role.DTO;
 
 import jakarta.validation.constraints.NotBlank;
 
 import java.util.Set;
 
-public record CreateRoleRequestsDTO (
+public record CreateRoleRequestDTO(
         @NotBlank(message = "لطفا نام نقش مورد نظر را وارد کنید !")
         String name,
         @NotBlank(message = "لطفا توضیحات نقش را وارد کنید !")

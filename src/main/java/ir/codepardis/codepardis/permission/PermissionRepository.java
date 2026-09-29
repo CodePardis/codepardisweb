@@ -21,4 +21,15 @@ public interface PermissionRepository extends JpaRepository<PermissionEntity, Lo
             @Param("oldResource") String oldResource,
             @Param("newResource") String newResource
     );
+    @Modifying
+    @Query("""
+    UPDATE PermissionEntity p
+    SET p.name = REPLACE(p.name, :oldResource, :newResource)
+    WHERE p.resource = :oldResource
+""")
+    int updateResourceName(
+            @Param("oldResource") String oldResource,
+            @Param("newResource") String newResource
+    );
+    boolean existsByNameIn(Set<String> permissions);
 }

@@ -2,9 +2,7 @@ package ir.codepardis.codepardis.permission;
 
 import ir.codepardis.codepardis.role.RoleEntity;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -15,6 +13,8 @@ import java.util.Set;
 @NoArgsConstructor
 @Builder
 @Entity
+@Getter
+@Setter
 @Table(name = "permissions")
 public class PermissionEntity {
     @Id

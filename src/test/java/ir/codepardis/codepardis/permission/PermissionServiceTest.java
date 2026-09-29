@@ -1,6 +1,9 @@
 package ir.codepardis.codepardis.permission;
 
 import ir.codepardis.codepardis.global.exception.AlreadyExistsException;
+import ir.codepardis.codepardis.global.exception.NotFoundException;
+import ir.codepardis.codepardis.global.exception.ResourceInUseException;
+import ir.codepardis.codepardis.permission.DTO.UpdatePermissionRequestDTO;
 import ir.codepardis.codepardis.role.RoleRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,16 +29,16 @@ public class PermissionServiceTest {
     @InjectMocks
     private PermissionService permissionService;
 
-    // CREATE
+    private String resource = "test";
+
+    //region Create Tests
     @Test
     void create_shouldCreatePermission_whenPermissionDoesNotExist() {
-        CreatePermissionRequestDTO request =
-                new CreatePermissionRequestDTO("test");
 
-        when(permissionRepository.existsByResource("test"))
+        when(permissionRepository.existsByResource(resource))
                 .thenReturn(false);
 
-        permissionService.create(request);
+        permissionService.create(resource);
 
         ArgumentCaptor<List<PermissionEntity>> captor =
                 ArgumentCaptor.forClass(List.class);
@@ -50,37 +53,85 @@ public class PermissionServiceTest {
 
     @Test
     void create_shouldThrowException_whenPermissionAlreadyExist(){
-        CreatePermissionRequestDTO request = new CreatePermissionRequestDTO(
-                "test"
-        );
 
-        when(permissionRepository.existsByResource("test"))
+        when(permissionRepository.existsByResource(resource))
                 .thenReturn(true);
 
         assertThrows(
                 AlreadyExistsException.class,
-                () -> permissionService.create(request)
+                () -> permissionService.create(resource)
         );
 
-        verify(permissionRepository).existsByResource("test");
+        verify(permissionRepository).existsByResource(resource);
         verify(permissionRepository, never()).saveAll(any());
     }
 
-    // DELETE
+    //endregion
+
+    //region Delete Tests
     @Test
     void delete_shouldDeletePermission_whenPermissionExists_andNoRoleHasThisPermission() {
-        DeletePermissionRequestDTO request = new DeletePermissionRequestDTO(
-                "test"
-        );
 
-        when(permissionRepository.existsByResource("test"))
+        when(permissionRepository.existsByResource(resource))
                 .thenReturn(true);
-        when(roleRepository.existsByPermissionsResource("test"))
+        when(roleRepository.existsByPermissionsResource(resource))
                 .thenReturn(false);
 
-        permissionService.delete(request);
+        permissionService.delete(resource);
 
-        verify(permissionRepository, times(5)).deleteByResource("test");
+        verify(permissionRepository).deleteByResource(resource);
+
     }
+
+    @Test
+    void delete_shouldThrowException_whenPermissionDoesNotExists(){
+
+        when(permissionRepository.existsByResource(resource))
+                .thenReturn(false);
+        when(roleRepository.existsByPermissionsResource(resource))
+                .thenReturn(false);
+
+        assertThrows(
+                NotFoundException.class,
+                () -> permissionService.delete(resource)
+        );
+
+        verify(permissionRepository, never()).deleteByResource(resource);
+    }
+
+    @Test
+    void delete_shouldThrowException_whenARoleHasThisPermission(){
+
+        when(roleRepository.existsByPermissionsResource(resource))
+                .thenReturn(true);
+
+        assertThrows(
+                ResourceInUseException.class,
+                () -> permissionService.delete(resource)
+        );
+
+        verify(permissionRepository, never()).deleteByResource("test");
+    }
+
+    //endregion
+
+    //region Update tests
+    @Test
+    void update_shouldUpdatePermission_whenNoConflict_andOldAndNewResourcesAreDifferent_andOldResourceExists(){
+        UpdatePermissionRequestDTO request = new UpdatePermissionRequestDTO(
+                "test",
+                "test1"
+        );
+
+        when(permissionRepository.existsByResource(request.oldResource()))
+                .thenReturn(true);
+        when(permissionRepository.existsByResource(request.newResource()))
+                .thenReturn(false);
+
+        permissionService.update(request);
+
+        verify(permissionRepository).updateResource(request.oldResource(),request.newResource());
+    }
+    //endregion
 }
 

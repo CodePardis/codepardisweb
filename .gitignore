@@ -68,3 +68,5 @@ build/
 ### VS Code ###
 .vscode/
 >>>>>>> 4c620c0 (Commit)
+.envrc
+.envrc

@@ -6,6 +6,7 @@ import ir.codepardis.codepardis.permission.DTO.GetPermissionResponseDTO;
 import ir.codepardis.codepardis.permission.PermissionEntity;
 import ir.codepardis.codepardis.permission.PermissionRepository;
 import ir.codepardis.codepardis.role.DTO.*;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.Set;
@@ -103,6 +104,7 @@ public class RoleService {
         return new GetAllRolesResponseDTO(roles);
     }
 
+    @Transactional
     public void addPermission(Long id, Set<String> permissions) {
         var role = roleRepository.findById(id)
                 .orElseThrow(
@@ -125,6 +127,7 @@ public class RoleService {
 
     }
 
+    @Transactional
     public void removePermission(Long id, Set<String> permissions){
         var role = roleRepository.findById(id)
                 .orElseThrow(

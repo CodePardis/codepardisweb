@@ -15,7 +15,7 @@ public class RoleController {
         this.roleService = roleService;
     }
 
-    @PostMapping("createRole")
+    @PostMapping
     public ResponseEntity<ApiResponse<Void>> createRole(
             @Valid@RequestBody CreateRoleRequestDTO request
     ){
@@ -23,7 +23,7 @@ public class RoleController {
         return ResponseEntity.ok(ApiResponse.success("نقش با موفقیت ساخته شد"));
     }
 
-    @GetMapping("deleteRole/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<Void>> deleteRole(
             @PathVariable Long id
     ){
@@ -32,7 +32,7 @@ public class RoleController {
         return ResponseEntity.ok(ApiResponse.success("نقش با موفقیت حذف شد"));
     }
 
-    @PostMapping("updateRole")
+    @PatchMapping
     public ResponseEntity<ApiResponse<Void>> updateRole(
             @Valid@RequestBody UpdateRoleRequestDTO request
     ){
@@ -41,7 +41,7 @@ public class RoleController {
         return ResponseEntity.ok(ApiResponse.success("نقش با موفقیت بروزرسانی شد"));
     }
 
-    @GetMapping("getRole/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<GetRoleResponseDTO>> getRole(
             @PathVariable Long id
             ){
@@ -52,7 +52,7 @@ public class RoleController {
                 ));
     }
 
-    @PostMapping("getAllRoles")
+    @GetMapping
     public ResponseEntity<ApiResponse<GetAllRolesResponseDTO>> getAllRoles(){
 
         return ResponseEntity.ok(ApiResponse.success(
@@ -61,16 +61,20 @@ public class RoleController {
         ));
     }
 
-    @PostMapping("addPermission")
-    public ResponseEntity<ApiResponse<Void>> addPermission(@RequestBody AddPermissionToRoleRequestDTO request){
-        roleService.addPermission(request.id(),request.permissions());
+    @PostMapping("/{roleId}/permissions")
+    public ResponseEntity<ApiResponse<Void>> addPermission(
+            @PathVariable Long roleId,
+            @RequestBody AddPermissionToRoleRequestDTO request){
+        roleService.addPermission(roleId, request.permissions());
 
         return ResponseEntity.ok(ApiResponse.success("مجوز با موفقیت اضافه شد"));
     }
 
-    @PostMapping("removePermission")
-    public ResponseEntity<ApiResponse<Void>> removePermission(@RequestBody RemovePermissionToRoleRequestDTO request){
-        roleService.removePermission(request.id(),request.permissions());
+    @DeleteMapping("/{roleId}/permissions")
+    public ResponseEntity<ApiResponse<Void>> removePermission(
+            @PathVariable Long roleId,
+            @RequestBody RemovePermissionToRoleRequestDTO request){
+        roleService.removePermission(roleId, request.permissions());
 
         return ResponseEntity.ok(ApiResponse.success("مجوز با موفقیت حذف شد"));
     }

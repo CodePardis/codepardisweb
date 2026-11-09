@@ -1,4 +1,4 @@
-CREATE TYPE operation AS ENUM ('read','write','update','delete','all');
+CREATE TYPE operation AS ENUM ('create','read','update','delete','all');
 CREATE TABLE permissions
 (
     id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

@@ -4,8 +4,8 @@ import lombok.Getter;
 
 @Getter
 public enum Operation {
-    read("خواندن"),
-    write("نوشتن"),
+    create("خواندن"),
+    read("نوشتن"),
     update("تغییر"),
     delete("حذف"),
     all("دسترسی کامل");

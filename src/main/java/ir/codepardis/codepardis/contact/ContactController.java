@@ -14,7 +14,7 @@ public class ContactController {
         this.contactService = contactService;
     }
 
-    @PostMapping("createContact")
+    @PostMapping()
     public  ResponseEntity<ApiResponse<Void>> createContact(@Valid@RequestBody CreateContactRequestDTO request){
         contactService.create(request);
 

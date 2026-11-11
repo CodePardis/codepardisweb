@@ -1,4 +1,3 @@
-
 :root {
     --primary: #6A1E55;
     --primary-hover: #5A184A;
@@ -1529,8 +1528,6 @@ button, input, select, textarea {
     pointer-events: none;
     z-index: 0;
 }
-
-/* خط نئونی خیلی ظریف در مرکز */
 .section::after {
     content: "";
     position: absolute;

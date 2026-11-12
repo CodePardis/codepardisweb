@@ -1,3 +1,4 @@
+
 name: Deploy CodePardis
 
 on:
@@ -5,45 +6,45 @@ on:
     branches:
       - main
 
-jobs:
-  build-and-deploy:
+  workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: codepardis-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Production
     runs-on: ubuntu-latest
 
     steps:
-
-      - name: Checkout
-        uses: actions/checkout@v4
-
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - name: Setup SSH
+        uses: webfactory/ssh-agent@v0.9.1
         with:
-          java-version: '21'
-          distribution: 'temurin'
-          cache: maven
+          ssh-private-key: ${{ secrets.SERVER_SSH_KEY }}
 
+      - name: Configure SSH
+        env:
+          KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$KNOWN_HOSTS" >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
 
-      - name: Build with Maven
-        run: mvn clean package -DskipTests
-
-
-      - name: Copy JAR to Server
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          source: "target/*.jar"
-          target: "/opt/apps/codepardisweb/"
-
-
-      - name: Restart Spring Boot
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: |
-            mv /opt/apps/codepardisweb/target/*.jar /opt/apps/codepardisweb/app.jar
-            sudo systemctl restart codepardis
+      - name: Deploy on server
+        env:
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT }}
+        run: |
+          ssh -p "$SERVER_PORT" \
+            "$SERVER_USER@$SERVER_HOST" \
+            'set -eu
+             cd /opt/codepardis/app
+             git fetch origin main
+             git reset --hard origin/main
+             touch /opt/codepardis/deploy.trigger'

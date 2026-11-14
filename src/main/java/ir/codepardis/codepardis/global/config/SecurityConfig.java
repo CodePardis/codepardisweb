@@ -28,7 +28,13 @@ public class SecurityConfig {
                                 "/fonts/**",
                                 "/error/**",
                                 "/pages/**",
-                                "/demos/**"
+                                "/demos/**",
+                                "/api/**"
+                        ).permitAll()
+                        .requestMatchers(
+                                "/swagger-ui/**",
+                                "/v3/api-docs/**",
+                                "/swagger-ui.html"
                         ).permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
                         .anyRequest().denyAll()

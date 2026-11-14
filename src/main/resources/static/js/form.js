@@ -10,7 +10,7 @@ if (form) {
     const data = Object.fromEntries(formData.entries())
 
     try {
-      const res = await fetch('/api/users/contactUs', {
+      const res = await fetch('/api/contacts', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

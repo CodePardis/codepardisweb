@@ -1,5 +1,7 @@
 package ir.codepardis.codepardis.permission;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import ir.codepardis.codepardis.global.DTO.ApiResponse;
 import ir.codepardis.codepardis.permission.DTO.GetAllPermissionsResponseDTO;
 import ir.codepardis.codepardis.permission.DTO.UpdatePermissionRequestDTO;
@@ -7,6 +9,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "Permissions", description = "Permission Management")
 @RestController
 @RequestMapping("/api/permissions")
 public class PermissionController {
@@ -16,6 +19,7 @@ public class PermissionController {
         this.permissionService = permissionService;
     }
 
+    @Operation(summary = "create a permission by resource")
     @PostMapping("/{resource}")
     public ResponseEntity<ApiResponse<Void>> createPermission(@PathVariable String resource) {
         permissionService.create(resource);
@@ -23,6 +27,7 @@ public class PermissionController {
         return ResponseEntity.ok(ApiResponse.success("دسترسی با موفقیت ساخته شد"));
     }
 
+    @Operation(summary = "delete a permission by resource")
     @DeleteMapping("/{resource}")
     public ResponseEntity<ApiResponse<Void>> deletePermission(@PathVariable String resource) {
         permissionService.delete(resource);
@@ -30,6 +35,7 @@ public class PermissionController {
         return ResponseEntity.ok(ApiResponse.success("دسترسی با موفقیت حذف شد"));
     }
 
+    @Operation(summary = "update a permission")
     @PatchMapping
     public ResponseEntity<ApiResponse<Void>> updatePermission(@Valid @RequestBody UpdatePermissionRequestDTO request) {
         permissionService.update(request);
@@ -37,6 +43,7 @@ public class PermissionController {
         return ResponseEntity.ok(ApiResponse.success("دسترسی با موفقیت بروزرسانی شد"));
     }
 
+    @Operation(summary = "find all permissions")
     @GetMapping
     public ResponseEntity<ApiResponse<GetAllPermissionsResponseDTO>> getAllPermissions(){
         return ResponseEntity.ok(ApiResponse.success(

@@ -1,5 +1,7 @@
 package ir.codepardis.codepardis.auth;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import ir.codepardis.codepardis.global.DTO.ApiResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -8,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+@Tag(name = "Auth", description = "Auth Management")
 @RestController
 @RequestMapping("api/auth")
 public class AuthController {
@@ -17,6 +20,7 @@ public class AuthController {
         this.authService = authService;
     }
 
+    @Operation(summary = "register user")
     @PostMapping("register")
     public ResponseEntity<ApiResponse<Void>> register(@Valid @RequestBody RegisterRequestDTO request){
         authService.register(request);
@@ -26,6 +30,7 @@ public class AuthController {
         );
     }
 
+    @Operation(summary = "login user")
     @PostMapping("login")
     public ResponseEntity<ApiResponse<Void>> login(
             @Valid @RequestBody LoginRequestDTO request

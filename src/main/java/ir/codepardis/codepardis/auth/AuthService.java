@@ -4,6 +4,7 @@ import ir.codepardis.codepardis.common.util.PhoneNumberUtils;
 import ir.codepardis.codepardis.global.exception.AlreadyExistsException;
 import ir.codepardis.codepardis.global.exception.AuthenticationException;
 import ir.codepardis.codepardis.role.RoleService;
+import ir.codepardis.codepardis.security.JwtService;
 import ir.codepardis.codepardis.user.UserEntity;
 import ir.codepardis.codepardis.user.UserRepository;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -17,12 +18,14 @@ public class AuthService {
     private final RoleService roleService;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
 
-    public AuthService(UserRepository userRepository, RoleService roleService, PasswordEncoder passwordEncoder, AuthenticationManager authenticationManager) {
+    public AuthService(UserRepository userRepository, RoleService roleService, PasswordEncoder passwordEncoder, AuthenticationManager authenticationManager, JwtService jwtService) {
         this.userRepository = userRepository;
         this.roleService = roleService;
         this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
+        this.jwtService = jwtService;
     }
 
     public void register(RegisterRequestDTO request) {
@@ -49,19 +52,35 @@ public class AuthService {
         userRepository.save(user);
     }
 
-    public void login(LoginRequestDTO request) {
+
+    public LoginResponseDTO login(LoginRequestDTO request) {
+
+        org.springframework.security.core.Authentication authentication;
+
         try {
-            authenticationManager.authenticate(
+            authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
                             request.identifier(),
                             request.password()
                     )
             );
-        } catch (AuthenticationException e) {
-            throw new AuthenticationException(
+        } catch (org.springframework.security.core.AuthenticationException e) {
+            throw new ir.codepardis.codepardis.global.exception.AuthenticationException(
                     "ایمیل، شماره تلفن و یا رمز عبور شما اشتباه است !"
             );
         }
+
+        String identifier = authentication.getName();
+
+        UserEntity user = userRepository.findByPhoneNumber(identifier)
+                .or(() -> userRepository.findByEmail(identifier))
+                .orElseThrow(() -> new IllegalStateException("Authenticated user not found"));
+
+        return new LoginResponseDTO(
+                jwtService.generateToken(user.getId().toString()),
+                "Bearer"
+        );
     }
+
 }
 

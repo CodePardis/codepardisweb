@@ -28,15 +28,17 @@ public class SecurityConfig {
                                 "/fonts/**",
                                 "/error/**",
                                 "/pages/**",
-                                "/demos/**",
-                                "/api/**"
+                                "/demos/**"
                         ).permitAll()
                         .requestMatchers(
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**",
                                 "/swagger-ui.html"
                         ).permitAll()
-                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers(
+                                "/api/auth/**",
+                                "/api/contacts/**",
+                                "/api/roles/**").permitAll()
                         .anyRequest().denyAll()
                 );
         return http.build();

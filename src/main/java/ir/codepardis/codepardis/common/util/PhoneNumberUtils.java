@@ -22,8 +22,13 @@ public final class PhoneNumberUtils {
         return phone;
     }
     public static boolean isPhoneNumber(String phoneNumber) {
-        return phoneNumber != null &&
-                phoneNumber.matches("^(09|9|\\+989)\\d{9}$");
+        if (phoneNumber == null) {
+            return false;
+        }
+
+        String normalized = normalize(phoneNumber);
+
+        return normalized.matches("^\\+989\\d{9}$");
     }
 
 }

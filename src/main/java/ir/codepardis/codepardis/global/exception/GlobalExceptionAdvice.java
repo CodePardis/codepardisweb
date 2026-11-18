@@ -1,6 +1,7 @@
 package ir.codepardis.codepardis.global.exception;
 
 import ir.codepardis.codepardis.global.DTO.ApiResponse;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -56,5 +57,12 @@ public class GlobalExceptionAdvice {
                 .body(ApiResponse.error(ex.getMessage(), Map.of()));
     }
 
-
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ApiResponse<Void>> handleAuthenticationException(
+            AuthenticationException ex
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(ApiResponse.error(ex.getMessage(), Map.of()));
+    }
 }

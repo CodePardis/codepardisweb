@@ -3,6 +3,7 @@ package ir.codepardis.codepardis.security;
 import ir.codepardis.codepardis.common.util.PhoneNumberUtils;
 import ir.codepardis.codepardis.user.UserEntity;
 import ir.codepardis.codepardis.user.UserRepository;
+import ir.codepardis.codepardis.user.UserStatus;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -22,6 +23,10 @@ public class CustomUserDetailService implements UserDetailsService {
                 PhoneNumberUtils.isPhoneNumber(identifier)
                         ? PhoneNumberUtils.normalize(identifier)
                         : identifier;
+        
+        System.out.println("Original identifier: " + identifier);
+        System.out.println("Is phone: " + PhoneNumberUtils.isPhoneNumber(identifier));
+        System.out.println("Normalized: " + normalizedIdentifier);
 
         UserEntity user = userRepository.findByPhoneNumber(normalizedIdentifier)
                 .or(() -> userRepository.findByEmail(normalizedIdentifier))
@@ -30,9 +35,10 @@ public class CustomUserDetailService implements UserDetailsService {
                 );
 
         return org.springframework.security.core.userdetails.User
-                .withUsername(user.getEmail())
+                .withUsername(normalizedIdentifier)
                 .password(user.getPassword())
                 .roles(user.getRole().getName())
+                .disabled(user.getStatus() != UserStatus.active && user.getStatus() != UserStatus.pending)
                 .build();
     }
 }

@@ -32,14 +32,15 @@ public class AuthController {
 
     @Operation(summary = "login user")
     @PostMapping("login")
-    public ResponseEntity<ApiResponse<Void>> login(
+    public ResponseEntity<ApiResponse<LoginResponseDTO>> login(
             @Valid @RequestBody LoginRequestDTO request
     ) {
-        authService.login(request);
+        LoginResponseDTO response = authService.login(request);
 
         return ResponseEntity.ok(
-                ApiResponse.success("ورود با موفقیت انجام شد")
+                ApiResponse.success("ورود با موفقیت انجام شد", response)
         );
     }
+
 }
 

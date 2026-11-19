@@ -16,7 +16,7 @@ public class AccountController {
         this.accountService = accountService;
     }
 
-    @Operation(summary = "register user")
+    @Operation(summary = "delete account")
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<Void>> register(@PathVariable Long id){
         accountService.deleteAccount(id);

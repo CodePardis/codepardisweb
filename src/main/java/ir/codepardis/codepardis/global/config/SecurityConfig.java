@@ -17,8 +17,12 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
                                                    SessionRegistry sessionRegistry) throws Exception {
         http
+                //disable
+//                .csrf(csrf -> csrf
+//                        .disable())
+                //enable
                 .csrf(csrf -> csrf
-                        .disable())
+                        .csrfTokenRepository(new HttpSessionCsrfTokenRepository()))
                 .securityContext(context -> context
                         .securityContextRepository(securityContextRepository())
                 )
@@ -58,8 +62,6 @@ public class SecurityConfig {
                                 "/api/roles/**",
                                 "/api/**").permitAll()
                         .anyRequest().denyAll()
-//                .csrf(csrf -> csrf
-//                        .csrfTokenRepository(new HttpSessionCsrfTokenRepository())
                 );
         return http.build();
     }

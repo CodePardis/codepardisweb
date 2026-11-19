@@ -2,15 +2,25 @@ package ir.codepardis.codepardis.auth;
 
 import ir.codepardis.codepardis.common.util.PhoneNumberUtils;
 import ir.codepardis.codepardis.global.exception.AlreadyExistsException;
-import ir.codepardis.codepardis.global.exception.AuthenticationException;
+import ir.codepardis.codepardis.global.exception.NotFoundException;
 import ir.codepardis.codepardis.role.RoleService;
-import ir.codepardis.codepardis.security.JwtService;
 import ir.codepardis.codepardis.user.UserEntity;
 import ir.codepardis.codepardis.user.UserRepository;
+import ir.codepardis.codepardis.user.UserStatus;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.transaction.Transactional;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.authentication.session.SessionAuthenticationStrategy;
+import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
 
 @Service
 public class AuthService {
@@ -18,14 +28,21 @@ public class AuthService {
     private final RoleService roleService;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
-    private final JwtService jwtService;
+    private final SecurityContextRepository securityContextRepository;
+    private final SessionAuthenticationStrategy sessionAuthenticationStrategy;
 
-    public AuthService(UserRepository userRepository, RoleService roleService, PasswordEncoder passwordEncoder, AuthenticationManager authenticationManager, JwtService jwtService) {
+    public AuthService(UserRepository userRepository,
+                       RoleService roleService,
+                       PasswordEncoder passwordEncoder,
+                       AuthenticationManager authenticationManager,
+                       SecurityContextRepository securityContextRepository,
+                       SessionAuthenticationStrategy sessionAuthenticationStrategy) {
         this.userRepository = userRepository;
         this.roleService = roleService;
         this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
-        this.jwtService = jwtService;
+        this.securityContextRepository = securityContextRepository;
+        this.sessionAuthenticationStrategy = sessionAuthenticationStrategy;
     }
 
     public void register(RegisterRequestDTO request) {
@@ -53,9 +70,13 @@ public class AuthService {
     }
 
 
-    public LoginResponseDTO login(LoginRequestDTO request) {
+    public void login(
+            LoginRequestDTO request,
+            HttpServletRequest httpRequest,
+            HttpServletResponse httpResponse
+    ) {
 
-        org.springframework.security.core.Authentication authentication;
+        Authentication authentication;
 
         try {
             authentication = authenticationManager.authenticate(
@@ -64,21 +85,29 @@ public class AuthService {
                             request.password()
                     )
             );
+
         } catch (org.springframework.security.core.AuthenticationException e) {
+
             throw new ir.codepardis.codepardis.global.exception.AuthenticationException(
                     "ایمیل، شماره تلفن و یا رمز عبور شما اشتباه است !"
             );
         }
+        sessionAuthenticationStrategy.onAuthentication(
+                authentication,
+                httpRequest,
+                httpResponse
+        );
 
-        String identifier = authentication.getName();
+        SecurityContext context = SecurityContextHolder.createEmptyContext();
 
-        UserEntity user = userRepository.findByPhoneNumber(identifier)
-                .or(() -> userRepository.findByEmail(identifier))
-                .orElseThrow(() -> new IllegalStateException("Authenticated user not found"));
+        context.setAuthentication(authentication);
 
-        return new LoginResponseDTO(
-                jwtService.generateToken(user.getId().toString()),
-                "Bearer"
+        SecurityContextHolder.setContext(context);
+
+        securityContextRepository.saveContext(
+                context,
+                httpRequest,
+                httpResponse
         );
     }
 

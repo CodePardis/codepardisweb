@@ -3,6 +3,8 @@ package ir.codepardis.codepardis.auth;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import ir.codepardis.codepardis.global.DTO.ApiResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,14 +33,16 @@ public class AuthController {
     }
 
     @Operation(summary = "login user")
-    @PostMapping("login")
-    public ResponseEntity<ApiResponse<LoginResponseDTO>> login(
-            @Valid @RequestBody LoginRequestDTO request
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse<Void>> login(
+            @Valid @RequestBody LoginRequestDTO request,
+            HttpServletRequest httpRequest,
+            HttpServletResponse httpResponse
     ) {
-        LoginResponseDTO response = authService.login(request);
+        authService.login(request, httpRequest, httpResponse);
 
         return ResponseEntity.ok(
-                ApiResponse.success("ورود با موفقیت انجام شد", response)
+                ApiResponse.success("ورود با موفقیت انجام شد", null)
         );
     }
 

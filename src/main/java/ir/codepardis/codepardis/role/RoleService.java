@@ -2,10 +2,12 @@ package ir.codepardis.codepardis.role;
 
 import ir.codepardis.codepardis.global.exception.AlreadyExistsException;
 import ir.codepardis.codepardis.global.exception.NotFoundException;
+import ir.codepardis.codepardis.global.exception.ResourceInUseException;
 import ir.codepardis.codepardis.permission.DTO.GetPermissionResponseDTO;
 import ir.codepardis.codepardis.permission.PermissionEntity;
 import ir.codepardis.codepardis.permission.PermissionRepository;
 import ir.codepardis.codepardis.role.DTO.*;
+import ir.codepardis.codepardis.user.UserRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
@@ -16,11 +18,14 @@ import java.util.stream.Collectors;
 public class RoleService {
     private final RoleRepository roleRepository;
     private final PermissionRepository permissionRepository;
+    private final UserRepository userRepository;
 
     public RoleService(RoleRepository roleRepository,
-                       PermissionRepository permissionRepository) {
+                       PermissionRepository permissionRepository,
+                       UserRepository userRepository) {
         this.roleRepository = roleRepository;
         this.permissionRepository = permissionRepository;
+        this.userRepository = userRepository;
     }
 
     public void create(CreateRoleRequestDTO request){
@@ -43,10 +48,10 @@ public class RoleService {
     }
 
     public void delete(Long id){
-        if (roleRepository.existsById(id)){
-            roleRepository.deleteById(id);
-        }else {
-            throw new NotFoundException("نقشی با این مشخصات وجود ندارد !");
+        RoleEntity role = roleRepository.findById(id).orElseThrow(() -> new NotFoundException("نقشی با این مشخصات وجود ندارد !"));
+
+        if (userRepository.existsByRole(role)){
+            throw new ResourceInUseException("یک یا چند کاربر همچنان به این نقش وابسته اند !");
         }
     }
 

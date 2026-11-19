@@ -83,7 +83,7 @@ public class RoleController {
     @DeleteMapping("/{roleId}/permissions")
     public ResponseEntity<ApiResponse<Void>> removePermission(
             @PathVariable Long roleId,
-            @RequestBody RemovePermissionToRoleRequestDTO request) {
+            @RequestBody RemovePermissionFromRoleRequestDTO request) {
         roleService.removePermission(roleId, request.permissions());
 
         return ResponseEntity.ok(ApiResponse.success("مجوز با موفقیت حذف شد"));

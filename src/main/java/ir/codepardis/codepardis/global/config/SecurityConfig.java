@@ -48,19 +48,18 @@ public class SecurityConfig {
                                 "/pages/**",
                                 "/demos/**"
                         ).permitAll()
-                        .requestMatchers(
-                                "/swagger-ui/**",
-                                "/v3/api-docs/**",
-                                "/swagger-ui.html"
-                        ).hasRole("ADMIN")
+                        // permit for development
+//                        .requestMatchers(
+//                                "/swagger-ui/**",
+//                                "/v3/api-docs/**",
+//                                "/swagger-ui.html",
+//                                "/api/**"
+//                        ).permitAll()
                         .requestMatchers(
                                 "/api/csrf"
                         ).permitAll()
                         .requestMatchers(
-                                "/api/auth/**",
-                                "/api/contacts/**",
-                                "/api/roles/**",
-                                "/api/**").permitAll()
+                                "/api/auth/**").permitAll()
                         .anyRequest().denyAll()
                 );
         return http.build();

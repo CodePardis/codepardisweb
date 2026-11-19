@@ -7,6 +7,7 @@ import ir.codepardis.codepardis.permission.DTO.GetAllPermissionsResponseDTO;
 import ir.codepardis.codepardis.permission.DTO.UpdatePermissionRequestDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Permissions", description = "Permission Management")

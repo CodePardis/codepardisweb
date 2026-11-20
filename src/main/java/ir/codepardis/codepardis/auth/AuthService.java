@@ -2,7 +2,6 @@ package ir.codepardis.codepardis.auth;
 
 import ir.codepardis.codepardis.common.util.PhoneNumberUtils;
 import ir.codepardis.codepardis.global.exception.AlreadyExistsException;
-import ir.codepardis.codepardis.global.exception.NotFoundException;
 import ir.codepardis.codepardis.role.RoleService;
 import ir.codepardis.codepardis.user.UserEntity;
 import ir.codepardis.codepardis.user.UserRepository;
@@ -19,8 +18,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.authentication.session.SessionAuthenticationStrategy;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.stereotype.Service;
-
-import java.time.LocalDateTime;
 
 @Service
 public class AuthService {
@@ -45,28 +42,48 @@ public class AuthService {
         this.sessionAuthenticationStrategy = sessionAuthenticationStrategy;
     }
 
+    @Transactional
     public void register(RegisterRequestDTO request) {
+
         var phoneNumber = PhoneNumberUtils.normalize(request.phoneNumber());
-        var password = passwordEncoder.encode(request.password());
 
-        if (userRepository.existsByEmail(request.email())) {
-            throw new AlreadyExistsException("ایمیل شما از قبل ثبت شده !");
+        var emailUser = userRepository.findByEmail(request.email());
+        var phoneUser = userRepository.findByPhoneNumber(phoneNumber);
+
+        if (emailUser.isPresent() && phoneUser.isPresent()
+                && !emailUser.get().getId().equals(phoneUser.get().getId())) {
+            throw new AlreadyExistsException("ایمیل و شماره تلفن متعلق به حساب‌های متفاوت هستند");
         }
 
-        if (userRepository.existsByPhoneNumber(phoneNumber)) {
-            throw new AlreadyExistsException("شماره تلفن شما از قبل ثبت شده !");
+        var existingUser = emailUser.or(() -> phoneUser);
+
+        if (existingUser.isPresent()) {
+
+            var user = existingUser.get();
+
+            if (user.getStatus() != UserStatus.deleted) {
+                throw new AlreadyExistsException("این حساب قبلاً ثبت‌نام کرده است");
+            }
+
+            user.setFirstName(request.firstName());
+            user.setLastName(request.lastName());
+            user.setPassword(passwordEncoder.encode(request.password()));
+            user.setStatus(UserStatus.pending);
+
+            userRepository.save(user);
+            return;
         }
 
-        var user = UserEntity.builder()
+        var newUser = UserEntity.builder()
                 .firstName(request.firstName())
                 .lastName(request.lastName())
                 .email(request.email())
                 .phoneNumber(phoneNumber)
-                .password(password)
+                .password(passwordEncoder.encode(request.password()))
                 .role(roleService.getDefaultUserRole())
                 .build();
 
-        userRepository.save(user);
+        userRepository.save(newUser);
     }
 
 
@@ -87,7 +104,6 @@ public class AuthService {
             );
 
         } catch (org.springframework.security.core.AuthenticationException e) {
-
             throw new ir.codepardis.codepardis.global.exception.AuthenticationException(
                     "ایمیل، شماره تلفن و یا رمز عبور شما اشتباه است !"
             );

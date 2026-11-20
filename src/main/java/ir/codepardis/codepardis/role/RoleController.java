@@ -6,6 +6,7 @@ import ir.codepardis.codepardis.global.DTO.ApiResponse;
 import ir.codepardis.codepardis.role.DTO.*;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Roles", description = "Role Management")
@@ -19,6 +20,7 @@ public class RoleController {
     }
 
     @Operation(summary = "create a new role")
+    @PreAuthorize("@permission.has('roles:create')")
     @PostMapping
     public ResponseEntity<ApiResponse<Void>> createRole(
             @Valid @RequestBody CreateRoleRequestDTO request
@@ -27,17 +29,8 @@ public class RoleController {
         return ResponseEntity.ok(ApiResponse.success("نقش با موفقیت ساخته شد"));
     }
 
-    @Operation(summary = "delete a role by id")
-    @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> deleteRole(
-            @PathVariable Long id
-    ) {
-        roleService.delete(id);
-
-        return ResponseEntity.ok(ApiResponse.success("نقش با موفقیت حذف شد"));
-    }
-
     @Operation(summary = "update a role")
+    @PreAuthorize("@permission.has('roles:update')")
     @PatchMapping
     public ResponseEntity<ApiResponse<Void>> updateRole(
             @Valid @RequestBody UpdateRoleRequestDTO request
@@ -48,6 +41,7 @@ public class RoleController {
     }
 
     @Operation(summary = "find a role")
+    @PreAuthorize("@permission.has('roles:read')")
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<GetRoleResponseDTO>> getRole(
             @PathVariable Long id
@@ -60,6 +54,7 @@ public class RoleController {
     }
 
     @Operation(summary = "find all roles")
+    @PreAuthorize("@permission.has('roles:read')")
     @GetMapping
     public ResponseEntity<ApiResponse<GetAllRolesResponseDTO>> getAllRoles() {
 
@@ -69,17 +64,19 @@ public class RoleController {
         ));
     }
 
-    @Operation(summary = "add 1 or more permissions to a role")
-    @PostMapping("/{roleId}/permissions")
-    public ResponseEntity<ApiResponse<Void>> addPermission(
-            @PathVariable Long roleId,
-            @RequestBody AddPermissionToRoleRequestDTO request) {
-        roleService.addPermission(roleId, request.permissions());
+    @Operation(summary = "delete a role by id")
+    @PreAuthorize("@permission.has('roles:delete')")
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> deleteRole(
+            @PathVariable Long id
+    ) {
+        roleService.delete(id);
 
-        return ResponseEntity.ok(ApiResponse.success("مجوز با موفقیت اضافه شد"));
+        return ResponseEntity.ok(ApiResponse.success("نقش با موفقیت حذف شد"));
     }
 
     @Operation(summary = "remove 1 or more permissions from a role")
+    @PreAuthorize("@permission.has('roles:update') && @permission.has('permissions:update')")
     @DeleteMapping("/{roleId}/permissions")
     public ResponseEntity<ApiResponse<Void>> removePermission(
             @PathVariable Long roleId,
@@ -87,6 +84,17 @@ public class RoleController {
         roleService.removePermission(roleId, request.permissions());
 
         return ResponseEntity.ok(ApiResponse.success("مجوز با موفقیت حذف شد"));
+    }
+
+    @Operation(summary = "add 1 or more permissions to a role")
+    @PreAuthorize("@permission.has('roles:update') && @permission.has('permissions:update')")
+    @PostMapping("/{roleId}/permissions")
+    public ResponseEntity<ApiResponse<Void>> addPermission(
+            @PathVariable Long roleId,
+            @RequestBody AddPermissionToRoleRequestDTO request) {
+        roleService.addPermission(roleId, request.permissions());
+
+        return ResponseEntity.ok(ApiResponse.success("مجوز با موفقیت اضافه شد"));
     }
 }
 

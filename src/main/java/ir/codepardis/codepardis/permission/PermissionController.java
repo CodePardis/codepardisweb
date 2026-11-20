@@ -21,6 +21,7 @@ public class PermissionController {
     }
 
     @Operation(summary = "create a permission by resource")
+    @PreAuthorize("@permission.has('permissions:create')")
     @PostMapping("/{resource}")
     public ResponseEntity<ApiResponse<Void>> createPermission(@PathVariable String resource) {
         permissionService.create(resource);
@@ -28,15 +29,17 @@ public class PermissionController {
         return ResponseEntity.ok(ApiResponse.success("دسترسی با موفقیت ساخته شد"));
     }
 
-    @Operation(summary = "delete a permission by resource")
-    @DeleteMapping("/{resource}")
-    public ResponseEntity<ApiResponse<Void>> deletePermission(@PathVariable String resource) {
-        permissionService.delete(resource);
-
-        return ResponseEntity.ok(ApiResponse.success("دسترسی با موفقیت حذف شد"));
+    @Operation(summary = "find all permissions")
+    @PreAuthorize("@permission.has('permissions:read')")
+    @GetMapping
+    public ResponseEntity<ApiResponse<GetAllPermissionsResponseDTO>> getAllPermissions(){
+        return ResponseEntity.ok(ApiResponse.success(
+                "تمامی دسترسی ها با موفقیت پیدا شدند",
+                permissionService.getAll()));
     }
 
     @Operation(summary = "update a permission")
+    @PreAuthorize("@permission.has('permissions:update')")
     @PatchMapping
     public ResponseEntity<ApiResponse<Void>> updatePermission(@Valid @RequestBody UpdatePermissionRequestDTO request) {
         permissionService.update(request);
@@ -44,12 +47,13 @@ public class PermissionController {
         return ResponseEntity.ok(ApiResponse.success("دسترسی با موفقیت بروزرسانی شد"));
     }
 
-    @Operation(summary = "find all permissions")
-    @GetMapping
-    public ResponseEntity<ApiResponse<GetAllPermissionsResponseDTO>> getAllPermissions(){
-        return ResponseEntity.ok(ApiResponse.success(
-                "تمامی دسترسی ها با موفقیت پیدا شدند",
-                permissionService.getAll()));
+    @Operation(summary = "delete a permission by resource")
+    @PreAuthorize("@permission.has('permissions:delete')")
+    @DeleteMapping("/{resource}")
+    public ResponseEntity<ApiResponse<Void>> deletePermission(@PathVariable String resource) {
+        permissionService.delete(resource);
+
+        return ResponseEntity.ok(ApiResponse.success("دسترسی با موفقیت حذف شد"));
     }
 }
 

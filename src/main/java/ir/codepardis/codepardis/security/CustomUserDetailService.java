@@ -1,10 +1,10 @@
 package ir.codepardis.codepardis.security;
 
 import ir.codepardis.codepardis.common.util.PhoneNumberUtils;
-import ir.codepardis.codepardis.role.RoleEntity;
 import ir.codepardis.codepardis.user.UserEntity;
 import ir.codepardis.codepardis.user.UserRepository;
 import ir.codepardis.codepardis.user.UserStatus;
+import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -12,7 +12,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -57,15 +56,13 @@ public class CustomUserDetailService implements UserDetailsService {
 
         });
 
-        return org.springframework.security.core.userdetails.User
-                .withUsername(normalizedIdentifier)
-                .password(user.getPassword())
-                .authorities(authorities)
-                .disabled(
-                        user.getStatus() != UserStatus.active
-                                && user.getStatus() != UserStatus.pending
-                )
-                .build();
+        return new CustomUserDetails(
+                user.getId(),
+                normalizedIdentifier,
+                user.getPassword(),
+                authorities,
+                user.getStatus() == UserStatus.active || user.getStatus() == UserStatus.pending
+        );
     }
 }
 

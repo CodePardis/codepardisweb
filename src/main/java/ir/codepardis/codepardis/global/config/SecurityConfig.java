@@ -31,11 +31,11 @@ public class SecurityConfig {
                                                    SessionRegistry sessionRegistry) throws Exception {
         http
                 //disable
-                .csrf(csrf -> csrf
-                        .disable())
-                //enable
 //                .csrf(csrf -> csrf
-//                        .csrfTokenRepository(new HttpSessionCsrfTokenRepository()))
+//                        .disable())
+                //enable
+                .csrf(csrf -> csrf
+                        .csrfTokenRepository(new HttpSessionCsrfTokenRepository()))
                 .securityContext(context -> context
                         .securityContextRepository(securityContextRepository())
                 )
@@ -81,12 +81,12 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()
                         .requestMatchers("/api/auth/logout", "/api/account/**").authenticated()
                         // permit for development
-                        .requestMatchers(
-                                "/swagger-ui/**",
-                                "/v3/api-docs/**",
-                                "/swagger-ui.html",
-                                "/api/**"
-                        ).permitAll()
+//                        .requestMatchers(
+//                                "/swagger-ui/**",
+//                                "/v3/api-docs/**",
+//                                "/swagger-ui.html",
+//                                "/api/**"
+//                        ).permitAll()
                         .anyRequest().authenticated()
                 );
         http.addFilterBefore(

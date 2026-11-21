@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111116">
+    <title>تعداد درخواست بیش از حد | 429</title>
+
+    <style>
+        :root {
+            --auth-bg: #111116;
+            --auth-surface: #1b1920;
+            --auth-primary: #6A1E55;
+            --auth-accent: #A64D79;
+            --auth-white: #F5F0F3;
+            --auth-muted: #99919C;
+            --auth-border: rgba(255, 255, 255, .08);
+            --auth-radius: 20px;
+            --auth-transition: 250ms ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow: hidden;
+            font-family: Tahoma, sans-serif;
+            background: var(--auth-bg);
+            color: var(--auth-white);
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: .18;
+            pointer-events: none;
+        }
+
+        body::before {
+            background: var(--auth-primary);
+            top: -150px;
+            right: -100px;
+        }
+
+        body::after {
+            background: var(--auth-accent);
+            bottom: -180px;
+            left: -100px;
+        }
+
+        .error_des {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            padding: 55px 35px;
+            text-align: center;
+            background: linear-gradient(
+                145deg,
+                rgba(59, 28, 50, .35),
+                rgba(27, 25, 32, .85)
+            );
+            border: 1px solid var(--auth-border);
+            border-radius: var(--auth-radius);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, .3);
+            animation: appear .7s ease both;
+        }
+
+        .error_icon {
+            width: 85px;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 28px;
+            border-radius: 25px;
+            background: rgba(166, 77, 121, .12);
+            border: 1px solid rgba(166, 77, 121, .25);
+            color: var(--auth-accent);
+            font-size: 42px;
+        }
+
+        .error_code {
+            display: inline-block;
+            margin-bottom: 15px;
+            padding: 7px 16px;
+            border-radius: 30px;
+            background: rgba(166, 77, 121, .12);
+            color: var(--auth-accent);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            direction: ltr;
+        }
+
+        h1 {
+            font-size: clamp(27px, 5vw, 38px);
+            font-weight: 800;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        h1 span {
+            color: var(--auth-accent);
+        }
+
+        .error_text {
+            color: var(--auth-muted);
+            font-size: 15px;
+            line-height: 2.2;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 25px;
+            border-radius: 12px;
+            background: var(--auth-accent);
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            transition: var(--auth-transition);
+        }
+
+        .btn:hover {
+            background: #bd6390;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(166, 77, 121, .25);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .footer {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid var(--auth-border);
+            color: #716975;
+            font-size: 12px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .error_des {
+                padding: 40px 22px;
+            }
+
+            .error_icon {
+                width: 72px;
+                height: 72px;
+                font-size: 35px;
+            }
+
+            .error_text {
+                font-size: 13px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }.error_icon svg {
+    width: 42px;
+    height: 42px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+    </style>
+</head>
+
+<body>
+
+    <main class="error_des">
+
+        <div class="error_icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l3 2"/>
+    </svg>
+</div>
+
+        <div class="error_code">ERROR 429</div>
+
+        <h1>
+            اوه! <span>کمی آروم‌تر!</span>
+        </h1>
+
+        <p class="error_text">
+            تعداد درخواست‌های شما در مدت کوتاهی بیش از حد مجاز بوده.
+            برای ادامه، لطفاً کمی صبر کنید و دوباره تلاش کنید.
+        </p>
+
+        <a href="../index.html" class="btn">
+            <span>بازگشت به صفحه اصلی</span>
+        </a>
+
+    
+
+    </main>
+
+</body>
+</html>

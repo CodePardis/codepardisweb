@@ -46,7 +46,7 @@ public class SecurityConfig {
                         .maxSessionsPreventsLogin(false)
                         .sessionRegistry(sessionRegistry))
                 .logout(logout -> logout
-                        .logoutUrl("/api/auth/logout")
+                        .logoutUrl("/api/account/logout")
                         .logoutSuccessHandler((request, response, authentication) -> {
                             response.setStatus(HttpServletResponse.SC_OK);
                             response.setContentType("application/json");
@@ -69,7 +69,6 @@ public class SecurityConfig {
                                 "/js/**",
                                 "/images/**",
                                 "/fonts/**",
-                                "/error/**",
                                 "/pages/**",
                                 "/demos/**",
                                 "/errors/**",
@@ -78,8 +77,8 @@ public class SecurityConfig {
                                 "/swagger-ui.html",
                                 "/api/csrf"
                         ).permitAll()
-                        .requestMatchers("/api/auth/login", "/api/auth/register").permitAll()
-                        .requestMatchers("/api/auth/logout", "/api/account/**").authenticated()
+                        .requestMatchers("/api/auth/**", "auth/**").permitAll()
+                        .requestMatchers("/api/account/**").authenticated()
                         // permit for development
 //                        .requestMatchers(
 //                                "/swagger-ui/**",

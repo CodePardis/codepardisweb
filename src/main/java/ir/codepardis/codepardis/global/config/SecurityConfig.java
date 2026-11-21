@@ -77,7 +77,7 @@ public class SecurityConfig {
                                 "/swagger-ui.html",
                                 "/api/csrf"
                         ).permitAll()
-                        .requestMatchers("/api/auth/**", "auth/**").permitAll()
+                        .requestMatchers("/api/auth/**", "/auth/**").permitAll()
                         .requestMatchers("/api/account/**").authenticated()
                         // permit for development
 //                        .requestMatchers(

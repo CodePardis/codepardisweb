@@ -54,13 +54,13 @@
           <li role="none"><a href="#pricing" role="menuitem">تعرفه‌ها</a></li>
           <!-- <li role="none"><a href="#testimonials" role="menuitem">نظرات</a></li> -->
           <li role="none"><a href="#faq" role="menuitem">سوالات</a></li>
-          <li role="none"><a href="{@auth/login.html}" role="menuitem">ورود</a></li>
-          <li role="none"><a href="{@auth/register.html}" role="menuitem">ثبتنام</a></li>
           <li role="none">
             <a href="#contact" class="btn btn-nav" role="menuitem"
-              >تماس با ما</a
+            >تماس با ما</a
             >
           </li>
+          <li role="none"><a th:href="@{/auth/login}" role="menuitem">ورود</a></li>  
+          <li role="none"><a th:href="@{/auth/register}" role="menuitem">ثبت‌نام</a></li>  
         </ul>
       </div>
     </nav>

@@ -10,16 +10,4 @@ public class PageController {
     public String index(){
         return "index";
     }
-
-    @GetMapping("/auth/login")
-    public String login() {
-        return "auth/login";
-    }
-
-    @GetMapping("/auth/register")
-    public String register() {
-        return "auth/register";
-    }
-
-
 }

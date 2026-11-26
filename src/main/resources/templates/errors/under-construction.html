@@ -1,1 +1,697 @@
-<h1>این صفحه هنوز درحال ساخته</h1>
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111116">
+
+    <title>به‌زودی | در حال ساخت</title>
+
+    <style>
+        :root {
+            --auth-bg: #111116;
+            --auth-surface: #1B1920;
+            --auth-primary: #6A1E55;
+            --auth-accent: #A64D79;
+            --auth-white: #F5F0F3;
+            --auth-muted: #99919C;
+            --auth-border: rgba(255, 255, 255, .09);
+            --auth-transition: 250ms ease;
+        }
+
+        /* Reset */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: var(--auth-bg);
+            color: var(--auth-white);
+            font-family: Tahoma, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Background */
+
+        .background_effect {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .background_effect::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            top: -250px;
+            right: 10%;
+            border-radius: 50%;
+            background: var(--auth-primary);
+            filter: blur(160px);
+            opacity: .12;
+        }
+
+        .background_effect::after {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            bottom: -250px;
+            left: 5%;
+            border-radius: 50%;
+            background: var(--auth-accent);
+            filter: blur(150px);
+            opacity: .10;
+        }
+
+        /* Layout */
+
+        .page_wrapper {
+            width: 100%;
+            max-width: 1200px;
+            min-height: 100vh;
+            margin: auto;
+            padding: 35px 45px;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+
+        .page_header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--auth-border);
+
+            animation: fade_down .7s ease both;
+        }
+
+        .header_label {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+
+            color: var(--auth-muted);
+            font-size: 13px;
+        }
+
+        .header_dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--auth-accent);
+            box-shadow: 0 0 12px rgba(166, 77, 121, .6);
+            animation: pulse 2s infinite;
+        }
+
+        .header_number {
+            color: #625966;
+            font-size: 12px;
+            direction: ltr;
+            letter-spacing: 2px;
+        }
+
+        /* Main */
+
+        .main_content {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 70px;
+            padding: 65px 0;
+        }
+
+        /* Text Section */
+
+        .content_text {
+            animation: fade_up .8s ease both;
+        }
+
+        .section_tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            color: var(--auth-accent);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .section_tag::before {
+            content: "";
+            width: 23px;
+            height: 1px;
+            background: var(--auth-accent);
+        }
+
+        h1 {
+            font-size: clamp(34px, 4.5vw, 54px);
+            font-weight: 800;
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            display: block;
+            color: var(--auth-accent);
+        }
+
+        .description {
+            max-width: 430px;
+            color: var(--auth-muted);
+            font-size: 14px;
+            line-height: 2.5;
+            margin-bottom: 32px;
+        }
+
+        /* Button */
+
+        .home_btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+
+            padding: 14px 23px;
+            border: 1px solid var(--auth-accent);
+            border-radius: 10px;
+
+            background: var(--auth-accent);
+            color: #fff;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            transition: var(--auth-transition);
+        }
+
+        .home_btn:hover {
+            background: transparent;
+            color: var(--auth-accent);
+            transform: translateY(-3px);
+        }
+
+        .home_btn svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Illustration */
+
+        .visual_section {
+            position: relative;
+            direction: ltr;
+            animation: fade_up 1s ease both;
+        }
+
+        .editor_window {
+            position: relative;
+            width: 100%;
+            max-width: 470px;
+            margin: auto;
+
+            background: #19171E;
+            border: 1px solid var(--auth-border);
+            border-radius: 14px;
+
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+
+            transform: rotate(-2deg);
+            transition: transform .5s ease;
+        }
+
+        .editor_window:hover {
+            transform: rotate(0deg) translateY(-5px);
+        }
+
+        /* Editor Header */
+
+        .editor_header {
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 17px;
+
+            background: #211D25;
+            border-bottom: 1px solid var(--auth-border);
+        }
+
+        .window_dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .window_dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #55404F;
+        }
+
+        .window_dots span:first-child {
+            background: var(--auth-accent);
+        }
+
+        .editor_title {
+            color: #8F8290;
+            font-size: 11px;
+        }
+
+        /* Editor Body */
+
+        .editor_body {
+            padding: 35px 25px 30px;
+            min-height: 255px;
+        }
+
+        .code_line {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 19px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            direction: ltr;
+        }
+
+        .line_number {
+            width: 15px;
+            color: #625968;
+            text-align: right;
+        }
+
+        .code_text {
+            color: #B8ADB9;
+        }
+
+        .code_pink {
+            color: #C16B98;
+        }
+
+        .code_purple {
+            color: #A78AC0;
+        }
+
+        .code_muted {
+            color: #756B79;
+        }
+
+        .code_cursor {
+            display: inline-block;
+            width: 2px;
+            height: 15px;
+            margin-left: 4px;
+            vertical-align: middle;
+            background: var(--auth-accent);
+            animation: blink 1s steps(2) infinite;
+        }
+
+        .editor_progress {
+            margin: 12px 25px 25px;
+            height: 3px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #302631;
+        }
+
+        .progress_line {
+            width: 35%;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--auth-accent);
+            animation: progress_move 3s ease-in-out infinite alternate;
+        }
+
+        /* Floating Decoration */
+
+        .floating_label {
+            position: absolute;
+            bottom: -20px;
+            right: -22px;
+
+            padding: 13px 17px;
+            border: 1px solid rgba(166, 77, 121, .25);
+            border-radius: 9px;
+
+            background: #211D25;
+            color: var(--auth-accent);
+
+            font-size: 11px;
+            letter-spacing: 1px;
+
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Footer */
+
+        .page_footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding-top: 22px;
+            border-top: 1px solid var(--auth-border);
+
+            color: #716975;
+            font-size: 12px;
+        }
+
+        .footer_right {
+            direction: ltr;
+            letter-spacing: 2px;
+            color: #514A54;
+            font-size: 11px;
+        }
+
+        /* Animations */
+
+        @keyframes fade_up {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fade_down {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: .4;
+                box-shadow: 0 0 4px rgba(166, 77, 121, .2);
+            }
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        @keyframes progress_move {
+            from {
+                transform: translateX(-120%);
+            }
+
+            to {
+                transform: translateX(250%);
+            }
+        }
+
+        /* Responsive */
+
+        @media (max-width: 850px) {
+            .page_wrapper {
+                padding: 25px 25px;
+            }
+
+            .main_content {
+                gap: 35px;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .page_wrapper {
+                padding: 22px;
+            }
+
+            .main_content {
+                grid-template-columns: 1fr;
+                gap: 65px;
+                padding: 65px 0 55px;
+            }
+
+            .content_text {
+                text-align: center;
+            }
+
+            .description {
+                margin-right: auto;
+                margin-left: auto;
+            }
+
+            .section_tag {
+                justify-content: center;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .visual_section {
+                width: 90%;
+                margin: auto;
+            }
+
+            .floating_label {
+                right: -10px;
+            }
+
+            .page_footer {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 380px) {
+            h1 {
+                font-size: 30px;
+            }
+
+            .editor_body {
+                padding: 25px 15px;
+            }
+
+            .code_line {
+                font-size: 11px;
+                gap: 10px;
+            }
+
+            .visual_section {
+                width: 95%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background_effect"></div>
+
+    <div class="page_wrapper">
+
+        <!-- Header -->
+
+        <header class="page_header">
+
+            <div class="header_label">
+                <span class="header_dot"></span>
+                این بخش در حال توسعه است
+            </div>
+
+            <div class="header_number">
+                COMING SOON
+            </div>
+
+        </header>
+
+
+        <!-- Main Content -->
+
+        <main class="main_content">
+
+            <!-- Text -->
+
+            <section class="content_text">
+
+                <div class="section_tag">
+                    WORK IN PROGRESS
+                </div>
+
+                <h1>
+                    یه چیز تازه
+                    <span>در راهه!</span>
+                </h1>
+
+                <p class="description">
+                    داریم روی این بخش کار می‌کنیم تا به‌زودی با
+                    امکانات و محتوای جدید در دسترست قرار بگیره.
+                    کمی زمان می‌بره، اما ارزش منتظر موندن رو داره.
+                </p>
+
+                <a href="../index.html" class="home_btn">
+
+                    <span>بازگشت به صفحه اصلی</span>
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+
+                </a>
+
+            </section>
+
+
+            <!-- Visual / Code Editor -->
+
+            <section class="visual_section" aria-label="نمایش در حال توسعه">
+
+                <div class="editor_window">
+
+                    <div class="editor_header">
+
+                        <div class="window_dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="editor_title">
+                            new-page.html
+                        </div>
+
+                    </div>
+
+
+                    <div class="editor_body">
+
+                        <div class="code_line">
+                            <span class="line_number">01</span>
+                            <span class="code_text">
+                                <span class="code_pink">&lt;section</span>
+                                <span class="code_purple">class</span>
+                                ="new-page"&gt;
+                            </span>
+                        </div>
+
+                        <div class="code_line">
+                            <span class="line_number">02</span>
+                            <span class="code_text">
+                                &nbsp;&nbsp;<span class="code_pink">&lt;h1&gt;</span>
+                                Something new
+                                <span class="code_pink">&lt;/h1&gt;</span>
+                            </span>
+                        </div>
+
+                        <div class="code_line">
+                            <span class="line_number">03</span>
+                            <span class="code_text">
+                                &nbsp;&nbsp;<span class="code_muted">&lt;!--</span>
+                                Almost ready
+                                <span class="code_muted">--&gt;</span>
+                            </span>
+                        </div>
+
+                        <div class="code_line">
+                            <span class="line_number">04</span>
+                            <span class="code_text">
+                                &nbsp;&nbsp;<span class="code_pink">&lt;div&gt;</span>
+                                <span class="code_cursor"></span>
+                                <span class="code_pink">&lt;/div&gt;</span>
+                            </span>
+                        </div>
+
+                        <div class="code_line">
+                            <span class="line_number">05</span>
+                            <span class="code_text">
+                                <span class="code_pink">&lt;/section&gt;</span>
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="editor_progress">
+                        <div class="progress_line"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="floating_label">
+                    UNDER DEVELOPMENT
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- Footer -->
+
+        <footer class="page_footer">
+
+            <span>
+                ممنون از همراهی شما
+            </span>
+
+            <span class="footer_right">
+                SEE YOU SOON
+            </span>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>
